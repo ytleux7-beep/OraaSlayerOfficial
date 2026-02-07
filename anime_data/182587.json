@@ -1,0 +1,51 @@
+{
+  "id": "Oshi_no_Ko_3rd_Season",
+  "title": "Oshi no Ko 3rd Season",
+  "description": "الموسم الثالث من أنمي Oshi no Ko، حيث تستمر رحلة البحث عن الحقيقة في عالم الترفيه.",
+  "episodes": [
+    {
+      "epNum": 1,
+      "title": "الحلقة 1",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1d5QwMIkJflUo3fmOIREX5ZaVb-GkDVRa/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 2,
+      "title": "الحلقة 2",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1dwxzJjOk6iGVculxxtY-5slvPsrpelJg/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 3,
+      "title": "الحلقة 3",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1c1_DqPHLeLsO2aF1Lh1blPpSn55OVMrp/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 4,
+      "title": "الحلقة 4",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/17T-u6t7mYqCF637B60hxKVLCpoy7zD3H/preview"
+        }
+      ]
+    }
+  ]
+}

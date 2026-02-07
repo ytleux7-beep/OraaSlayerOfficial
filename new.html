@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F0F25">
+    <title>المضاف حديثاً | Oraa Slayer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #8B7BFF;
+            --secondary: #FF7BA9;
+            --accent: #5FD8FF;
+            --gold: #FFD700;
+            --bg: #0F0F25;
+            --card: rgba(26, 26, 60, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        
+        body {
+            background: var(--bg);
+            color: white;
+            min-height: 100vh;
+            direction: rtl;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        /* الهيدر */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+            background: rgba(15,15,37,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        /* الشبكة */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 1rem;
+        }
+
+        .anime-card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .anime-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .anime-image {
+            aspect-ratio: 2/3;
+            position: relative;
+        }
+        .anime-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: linear-gradient(135deg, var(--secondary), #ff4757);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .anime-info {
+            padding: 12px;
+        }
+        .anime-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .anime-date {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+
+        /* سكيلتون */
+        .skeleton-card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .skeleton-image {
+            aspect-ratio: 2/3;
+            background: linear-gradient(90deg, #1a1a3a 25%, #252550 50%, #1a1a3a 75%);
+            background-size: 200% 100%;
+            animation: skeletonPulse 1.5s infinite;
+        }
+        .skeleton-title {
+            height: 20px;
+            margin: 12px;
+            width: 80%;
+            background: linear-gradient(90deg, #1a1a3a 25%, #252550 50%, #1a1a3a 75%);
+            background-size: 200% 100%;
+            animation: skeletonPulse 1.5s infinite;
+            border-radius: 4px;
+        }
+
+        @keyframes skeletonPulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* الفوتر */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(20, 20, 45, 0.97);
+            backdrop-filter: blur(25px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-link {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            text-decoration: none;
+            gap: 4px;
+            transition: 0.3s;
+        }
+        .nav-link.active { color: var(--primary); }
+        .nav-link i { font-size: 1.3rem; }
+        .nav-link span { font-size: 0.7rem; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <a href="index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <h1>المضاف حديثاً</h1>
+    </header>
+
+    <!-- الشبكة -->
+    <main class="grid" id="animeGrid">
+        <!-- سكيلتون -->
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+        <div class="skeleton-card">
+            <div class="skeleton-image"></div>
+            <div class="skeleton-title"></div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="new.html" class="nav-link active"><i class="fa-solid fa-clock-rotate-left"></i><span>جديد</span></a>
+        <a href="chat.html" class="nav-link"><i class="fa-solid fa-comments"></i><span>الدردشة</span></a>
+        <a href="profile.html" class="nav-link"><i class="fa-solid fa-user"></i><span>حسابي</span></a>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 📡 جلب الأنمي الجديد
+        // ==========================================
+        async function fetchNewAnime() {
+            const query = `
+            query {
+                Page(page: 1, perPage: 20) {
+                    media(
+                        type: ANIME,
+                        sort: [START_DATE_DESC],
+                        status: RELEASING,
+                        isAdult: false
+                    ) {
+                        id
+                        title { userPreferred }
+                        coverImage { large }
+                        startDate { year month day }
+                    }
+                }
+            }`;
+
+            try {
+                const response = await fetch('https://graphql.anilist.co', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                const result = await response.json();
+                const animeList = result.data.Page.media;
+                renderGrid(animeList);
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderGrid(animeList) {
+            const grid = document.getElementById('animeGrid');
+            grid.innerHTML = animeList.map(anime => {
+                const date = anime.startDate ? 
+                    `${anime.startDate.year}/${anime.startDate.month || '??'}/${anime.startDate.day || '??'}` : 
+                    'قريباً';
+                
+                return `
+                    <div class="anime-card" onclick="location.href='anime.html?id=${btoa(anime.id)}'">
+                        <div class="anime-image">
+                            <img src="${anime.coverImage.large}" alt="${anime.title.userPreferred}" loading="lazy">
+                            <span class="new-badge">جديد</span>
+                        </div>
+                        <div class="anime-info">
+                            <p class="anime-title">${anime.title.userPreferred}</p>
+                            <p class="anime-date"><i class="fa-solid fa-calendar"></i> ${date}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // التهيئة
+        fetchNewAnime();
+    </script>
+</body>
+</html>

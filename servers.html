@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>OraaSlayer - اختيار السيرفر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --accent: #9d50bb;
+            --bg: #05050a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: white; margin: 0; overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, #1a1a3a, transparent);
+            min-height: 100vh;
+        }
+
+        /* 📱 Header */
+        .app-header {
+            position: fixed; top: 0; left: 0; right: 0; height: 70px;
+            background: rgba(5, 5, 10, 0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 20px; z-index: 1000;
+        }
+
+        .header-title { flex: 1; text-align: center; }
+        .header-title h1 { font-size: 1.1rem; font-weight: 900; margin: 0; color: #fff; letter-spacing: 1px; }
+
+        .nav-btn {
+            width: 40px; height: 40px; border-radius: 12px;
+            background: var(--glass); border: 1px solid var(--border);
+            color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+
+        .container { max-width: 600px; margin: 100px auto 40px; padding: 0 20px; animation: fadeIn 0.6s ease; }
+
+        /* 🚀 Server Cards */
+        .srv-grid { display: flex; flex-direction: column; gap: 12px; }
+
+        .srv-card {
+            background: var(--glass); border: 1px solid var(--border);
+            border-radius: 20px; padding: 18px; display: flex; align-items: center;
+            cursor: pointer; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+
+        .srv-card:active { transform: scale(0.97); background: rgba(255,255,255,0.1); }
+
+        .srv-icon {
+            width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 15px; display: flex; align-items: center; justify-content: center;
+            margin-left: 15px; font-size: 1.4rem; color: white;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .srv-info { flex: 1; }
+        .srv-info h3 { font-size: 1rem; margin: 0; font-weight: 800; }
+        
+        .srv-tag {
+            display: inline-block; font-size: 0.65rem; background: rgba(0, 210, 255, 0.15);
+            color: var(--primary); padding: 2px 10px; border-radius: 6px; margin-top: 5px;
+            font-weight: 700; border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        .play-hint { font-size: 1.2rem; color: var(--primary); opacity: 0.7; }
+
+        /* 🌀 Loader */
+        .loader-wrap {
+            position: fixed; inset: 0; background: var(--bg); z-index: 2000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .spinner {
+            width: 40px; height: 40px; border: 3px solid var(--glass);
+            border-top: 3px solid var(--primary); border-radius: 50%;
+            animation: spin 0.8s infinite linear;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Error UI */
+        .error-box { text-align: center; padding: 40px 20px; }
+        .error-box i { font-size: 3rem; color: #ff453a; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrap" id="loader">
+        <div class="spinner"></div>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: gray;">OraaSlayer Engine...</p>
+    </div>
+
+    <header class="app-header">
+        <button class="nav-btn" onclick="history.back()"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="header-title"><h1>ORAA SLAYER</h1></div>
+        <button class="nav-btn" onclick="location.href='index.html'"><i class="fa-solid fa-house"></i></button>
+    </header>
+
+    <main class="container">
+        <div id="animeInfo" style="margin-bottom: 30px; text-align: center;">
+            <h2 id="displayTitle" style="font-size: 1.5rem; margin-bottom: 5px;">...</h2>
+            <p id="displayEp" style="color: var(--primary); font-weight: 700;">الحلقة --</p>
+        </div>
+
+        <div class="srv-grid" id="srvGrid">
+            </div>
+    </main>
+
+    <script>
+        class OraaServerSystem {
+            constructor() {
+                this.srvNames = ["Direct Max", "Cloud Core", "Alpha Stream", "Fast Pass", "Nova Link"];
+                this.init();
+            }
+
+            async init() {
+                const params = new URLSearchParams(window.location.search);
+                const animeId = params.get('id');
+                const epNum = params.get('ep');
+
+                try {
+                    // 1. محاولة جلب البيانات من ملف JSON (لضمان تحديث رقم الحلقة)
+                    if (animeId && epNum) {
+                        const response = await fetch(`./anime_data/${animeId}.json`);
+                        if (response.ok) {
+                            const data = await response.json();
+                            const episode = data.episodes.find(e => e.epNum == epNum);
+                            if (episode) {
+                                this.render(data.title, episode.epNum, episode.servers, data);
+                                this.hideLoader();
+                                return;
+                            }
+                        }
+                    }
+
+                    // 2. إذا فشل الـ JSON، نعتمد على التخزين المؤقت (fallback)
+                    const stored = localStorage.getItem('_play_data');
+                    if (stored) {
+                        const data = JSON.parse(decodeURIComponent(atob(stored)));
+                        this.render(data.animeTitle, data.epNum, data.servers);
+                        this.hideLoader();
+                    } else {
+                        throw new Error("Data Missing");
+                    }
+                } catch (e) {
+                    this.showError();
+                }
+            }
+
+            render(title, ep, servers, fullData = null) {
+                document.getElementById('displayTitle').innerText = title;
+                document.getElementById('displayEp').innerText = `اختيار سيرفر الحلقة ${ep}`;
+                
+                const grid = document.getElementById('srvGrid');
+                grid.innerHTML = servers.map((s, i) => `
+                    <div class="srv-card" onclick="oraa.goToWatch('${btoa(s.url)}', '${title}', '${ep}', ${fullData ? 'true' : 'false'})">
+                        <div class="srv-icon"><i class="fa-solid fa-play"></i></div>
+                        <div class="srv-info">
+                            <h3>${this.srvNames[i % this.srvNames.length]}</h3>
+                            <span class="srv-tag">PREMIUM • AUTO 1080P</span>
+                        </div>
+                        <div class="play-hint"><i class="fa-solid fa-circle-chevron-left"></i></div>
+                    </div>
+                `).join('');
+
+                // تحديث بيانات الجلسة في حال كان هناك بيانات جديدة
+                if (fullData) {
+                    const episode = fullData.episodes.find(e => e.epNum == ep);
+                    const session = {
+                        animeId: fullData.id,
+                        animeTitle: fullData.title,
+                        epNum: ep,
+                        servers: episode.servers,
+                        poster: fullData.poster || ""
+                    };
+                    localStorage.setItem('_play_data', btoa(encodeURIComponent(JSON.stringify(session))));
+                }
+            }
+
+            goToWatch(encodedUrl, title, ep, isUpdated) {
+                localStorage.setItem('current_stream_url', atob(encodedUrl));
+                window.location.href = `watch.html?ep=${ep}`;
+            }
+
+            hideLoader() {
+                const l = document.getElementById('loader');
+                if(l) { l.style.opacity = '0'; setTimeout(() => l.remove(), 400); }
+            }
+
+            showError() {
+                this.hideLoader();
+                document.getElementById('srvGrid').innerHTML = `
+                    <div class="error-box">
+                        <i class="fa-solid fa-face-frown"></i>
+                        <h2>عذراً، لم نجد الحلقة</h2>
+                        <p style="color:gray; font-size:0.9rem;">تأكد من اختيار الأنمي من القائمة الرئيسية مرة أخرى.</p>
+                        <button class="nav-btn" style="width:auto; padding:0 30px; margin:20px auto;" onclick="location.href='index.html'">الرئيسية</button>
+                    </div>`;
+            }
+        }
+
+        const oraa = new OraaServerSystem();
+    </script>
+</body>
+</html>

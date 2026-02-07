@@ -1,0 +1,62 @@
+{
+  "id": "Yuusha_Kei_ni_Shosu_Choubatsu_Yuusha_9004_tai_Keimu_Kiroku",
+  "title": "Yuusha Kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku",
+  "description": "قصة فرقة العقاب 9004 وتوثيق سجن الأبطال المحكوم عليهم.",
+  "episodes": [
+    {
+      "epNum": 1,
+      "title": "الحلقة 1",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1ib3cCBZFWpqIL8RS1ilpVZPM_30I5Vzc/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 2,
+      "title": "الحلقة 2",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1HIVBqG-AfsMVbH4TI6l9X_tmvEJZ7cXC/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 3,
+      "title": "الحلقة 3",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1L-wdRxMxsGHiD2jHNVXGDiM4N9NL1GGG/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 4,
+      "title": "الحلقة 4",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1sxR-rPDM8ZxSU9y6nfD_OmqiKqiQFa5o/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 5,
+      "title": "الحلقة 5",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1X8AtsGG2He_IlwQYf2Mwy8Oec-RWPsg0/preview"
+        }
+      ]
+    }
+  ]
+}

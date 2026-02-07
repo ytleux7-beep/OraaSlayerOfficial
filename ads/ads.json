@@ -1,0 +1,17 @@
+{
+  "system_status": "active",
+  "config": {
+    "show_every_n_episodes": 1,
+    "allow_skip_after": 3,
+    "force_watch": true
+  },
+  "current_ad": {
+    "enabled": false,
+    "type": "image", 
+    "title": "دعم OraaSlayer Premium",
+    "description": "استمتع بمشاهدة بدون إعلانات مع الحساب الذهبي، اضغط للتفاصيل.",
+    "image_url": "https://p16-capcut-va.ibyteimg.com/tos-alisg-i-7393nx45z5-sg/4037597148564f3388711311059f074d~tplv-7393nx45z5-sg-resize:720:720:q70.webp",
+    "target_link": "https://t.me/your_channel",
+    "duration": 7
+  }
+}

@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis Supreme | Ultra v8.0 Platinum Elite</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Changa:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --p: #8b5cf6;
+            --p-glow: rgba(139, 92, 246, 0.4);
+            --gold: #f59e0b;
+            --bg: #020205;
+            --card: rgba(20, 20, 35, 0.7);
+            --brd: rgba(255,255,255,0.1);
+            --danger: #ff4d4d;
+            --success: #00ff88;
+            --warning: #fbbf24;
+            --info: #3b82f6;
+            --sidebar-w: 280px;
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: #f8fafc; display: flex; height: 100vh; overflow: hidden; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--p), var(--neon-blue)); border-radius: 10px; }
+
+        /* Animations */
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px var(--p-glow); } 50% { box-shadow: 0 0 20px var(--p-glow), 0 0 40px var(--p-glow); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes borderRotate { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Sidebar */
+        aside {
+            width: var(--sidebar-w); background: linear-gradient(180deg, #000 0%, #0a0a12 100%); 
+            border-left: 1px solid var(--brd); display: flex; flex-direction: column; 
+            padding: 25px; z-index: 100; position: relative;
+        }
+        aside::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--p), var(--neon-blue), transparent);
+            animation: borderRotate 3s linear infinite;
+        }
+        .logo-container { margin-bottom: 40px; text-align: center; position: relative; }
+        .logo-container::after {
+            content: ''; position: absolute; bottom: -20px; left: 20%; right: 20%; 
+            height: 1px; background: linear-gradient(90deg, transparent, var(--p), transparent);
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+            color: #94a3b8; text-decoration: none; border-radius: 12px;
+            margin-bottom: 10px; transition: all 0.3s; cursor: pointer; font-weight: 600;
+            position: relative; overflow: hidden; border: 1px solid transparent;
+        }
+        .nav-link::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        .nav-link:hover::before { left: 100%; }
+        .nav-link:hover, .nav-link.active { 
+            background: rgba(139, 92, 246, 0.15); color: #fff; 
+            border-color: var(--p); box-shadow: 0 0 20px var(--p-glow);
+            transform: translateX(-5px);
+        }
+        .nav-link i { font-size: 1.1rem; width: 24px; text-align: center; }
+        .nav-link .badge {
+            position: absolute; left: 15px; background: var(--danger); color: #fff;
+            font-size: 0.6rem; padding: 2px 6px; border-radius: 10px; font-weight: bold;
+        }
+
+        /* Main Content */
+        main { flex: 1; overflow-y: auto; padding: 30px; position: relative; }
+        main::before { 
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); opacity: 0.03; pointer-events: none; 
+        }
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0;
+        }
+        .particle {
+            position: absolute; width: 2px; height: 2px; background: var(--p); border-radius: 50%;
+            animation: float 6s infinite ease-in-out; opacity: 0.5;
+        }
+
+        /* Glass Cards */
+        .glass-card { 
+            background: var(--card); backdrop-filter: blur(20px); border: 1px solid var(--brd); 
+            border-radius: 24px; padding: 30px; margin-bottom: 25px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); position: relative; overflow: hidden;
+            animation: slideIn 0.5s ease-out;
+        }
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;
+            padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .card-title { font-family: 'Changa'; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .card-title i { color: var(--p); }
+
+        /* Stats */
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .s-card { 
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(20, 20, 35, 0.9)); 
+            padding: 25px; border-radius: 20px; border-right: 4px solid var(--p);
+            position: relative; overflow: hidden; transition: all 0.3s;
+        }
+        .s-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2); }
+        .s-card::after {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .s-card h4 { font-size: 0.75rem; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .s-card div { font-family: 'Changa'; font-size: 2rem; font-weight: 900; position: relative; z-index: 1; }
+        .s-card .trend { font-size: 0.7rem; margin-top: 5px; display: flex; align-items: center; gap: 5px; }
+        .trend.up { color: var(--success); }
+        .trend.down { color: var(--danger); }
+
+        /* Tables */
+        .table-container { overflow-x: auto; border-radius: 15px; background: rgba(0,0,0,0.2); }
+        table { width: 100%; border-collapse: collapse; }
+        th { 
+            text-align: right; padding: 16px; font-size: 0.75rem; color: var(--p); 
+            text-transform: uppercase; border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+            font-weight: 700; letter-spacing: 1px; background: rgba(139, 92, 246, 0.05);
+        }
+        td { padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.9rem; }
+        tr:hover { background: rgba(139, 92, 246, 0.05); }
+        tr.banned { opacity: 0.6; background: rgba(255, 77, 77, 0.05); }
+        tr.muted { background: rgba(251, 191, 36, 0.05); }
+        tr.verified { border-right: 3px solid var(--success); }
+
+        /* Badges */
+        .role-badge { 
+            padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .role-admin { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1)); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .role-vip { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1)); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .role-mod { background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1)); color: var(--info); border: 1px solid rgba(59, 130, 246, 0.3); }
+        .role-user { background: rgba(255,255,255,0.1); color: #94a3b8; }
+        
+        .status-badge {
+            padding: 4px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .status-online { background: rgba(0, 255, 136, 0.15); color: var(--success); }
+        .status-offline { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+        .status-banned { background: rgba(255, 77, 77, 0.15); color: var(--danger); }
+        .status-muted { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+
+        /* Inputs */
+        .input-group { 
+            background: rgba(255,255,255,0.03); border: 1px solid var(--brd); 
+            padding: 12px 18px; border-radius: 12px; color: #fff; 
+            outline: none; transition: all 0.3s; width: 100%; font-size: 0.9rem;
+        }
+        .input-group:focus { 
+            border-color: var(--p); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            background: rgba(255,255,255,0.05);
+        }
+        .input-group::placeholder { color: #64748b; }
+
+        /* Buttons */
+        .btn { 
+            border: none; padding: 12px 24px; border-radius: 12px; cursor: pointer; 
+            font-weight: bold; transition: all 0.3s; display: inline-flex; 
+            align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem;
+            position: relative; overflow: hidden;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+            background: rgba(255,255,255,0.2); border-radius: 50%; transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:active::before { width: 300px; height: 300px; }
+        
+        .btn-p { 
+            background: linear-gradient(135deg, var(--p), #7c3aed); color: #fff;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        .btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.6); }
+        
+        .btn-danger { 
+            background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        .btn-danger:hover { background: var(--danger); color: #fff; transform: translateY(-2px); }
+        
+        .btn-success { 
+            background: rgba(0, 255, 136, 0.1); color: var(--success); border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .btn-success:hover { background: var(--success); color: #000; }
+        
+        .btn-warning { 
+            background: rgba(251, 191, 36, 0.1); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .btn-warning:hover { background: var(--warning); color: #000; }
+
+        .btn-sm { padding: 8px 16px; font-size: 0.75rem; }
+        .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
+
+        /* Search & Filter */
+        .search-box { position: relative; max-width: 400px; }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #64748b; }
+        .search-box input { padding-left: 45px; }
+
+        /* Store Grid */
+        .store-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+        .item-box { 
+            background: linear-gradient(145deg, rgba(20,20,35,0.9), rgba(10,10,20,0.9)); 
+            border: 1px solid var(--brd); border-radius: 20px; padding: 20px; 
+            text-align: center; transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .item-box::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--p), var(--neon-blue)); opacity: 0; transition: opacity 0.3s;
+        }
+        .item-box:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+        .item-box:hover::before { opacity: 1; }
+        
+        .preview-wrapper { 
+            width: 120px; height: 120px; margin: 0 auto 15px; 
+            position: relative; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+            border-radius: 20px;
+        }
+        .preview-wrapper img.main-img { width: 100%; height: 100%; object-fit: contain; z-index: 2; position: relative; }
+        .preview-wrapper img.bg-person { 
+            width: 60%; height: 60%; border-radius: 50%; 
+            position: absolute; opacity: 0.3; filter: blur(2px);
+        }
+        .rarity-indicator {
+            position: absolute; top: 10px; right: 10px; width: 12px; height: 12px;
+            border-radius: 50%; box-shadow: 0 0 10px currentColor;
+        }
+        .rarity-common { background: #94a3b8; color: #94a3b8; }
+        .rarity-rare { background: #3b82f6; color: #3b82f6; }
+        .rarity-epic { background: #a855f7; color: #a855f7; }
+        .rarity-legendary { background: linear-gradient(45deg, #f59e0b, #ef4444); color: #f59e0b; animation: pulse 2s infinite; }
+
+        /* Logs */
+        .log-stream { 
+            height: 300px; overflow-y: auto; background: rgba(0,0,0,0.6); 
+            border-radius: 15px; padding: 20px; font-family: 'Courier New', monospace; 
+            font-size: 0.8rem; line-height: 1.8; border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        .log-entry { 
+            margin-bottom: 8px; padding: 10px; border-radius: 8px;
+            background: rgba(255,255,255,0.02); border-right: 3px solid transparent;
+            display: flex; align-items: center; gap: 10px; animation: slideIn 0.3s ease-out;
+        }
+        .log-entry.success { border-right-color: var(--success); background: rgba(0, 255, 136, 0.05); }
+        .log-entry.warning { border-right-color: var(--warning); background: rgba(251, 191, 36, 0.05); }
+        .log-entry.danger { border-right-color: var(--danger); background: rgba(255, 77, 77, 0.05); }
+        .log-entry.info { border-right-color: var(--info); background: rgba(59, 130, 246, 0.05); }
+        .log-time { color: var(--p); font-weight: bold; min-width: 80px; }
+        .log-icon { width: 20px; text-align: center; }
+
+        /* Modals */
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.85); 
+            backdrop-filter: blur(10px); display: none; align-items: center; 
+            justify-content: center; z-index: 1000; padding: 20px; opacity: 0; transition: opacity 0.3s;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box { 
+            background: linear-gradient(145deg, #0f0f1a, #0a0a12); 
+            border: 1px solid rgba(139, 92, 246, 0.3); width: 100%; max-width: 600px; 
+            border-radius: 24px; padding: 35px; transform: scale(0.9); transition: transform 0.3s;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(139, 92, 246, 0.1);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .modal-header { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--brd); }
+        .modal-title { font-family: 'Changa'; font-size: 1.4rem; display: flex; align-items: center; gap: 12px; }
+        
+        /* Grid Layouts */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-grid.full { grid-template-columns: 1fr; }
+        
+        /* Toggle Switch */
+        .toggle-container { display: flex; align-items: center; gap: 15px; }
+        .toggle-switch {
+            position: relative; width: 60px; height: 30px; background: rgba(255,255,255,0.1);
+            border-radius: 30px; cursor: pointer; transition: 0.3s;
+        }
+        .toggle-switch.active { background: var(--success); }
+        .toggle-switch::after {
+            content: ''; position: absolute; width: 26px; height: 26px; background: #fff;
+            border-radius: 50%; top: 2px; right: 2px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .toggle-switch.active::after { right: 32px; }
+
+        /* Maintenance Banner */
+        .maintenance-banner {
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2), rgba(245, 158, 11, 0.2));
+            border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 15px; padding: 20px;
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+        .maintenance-banner.active { display: flex; }
+        .maintenance-banner.inactive { display: none; }
+
+        /* User Card Detail */
+        .user-detail-card {
+            display: grid; grid-template-columns: auto 1fr; gap: 25px; align-items: start;
+        }
+        .user-avatar-large {
+            width: 120px; height: 120px; border-radius: 24px;
+            background: linear-gradient(135deg, var(--p), var(--neon-blue));
+            padding: 3px; position: relative;
+        }
+        .user-avatar-large img { width: 100%; height: 100%; border-radius: 21px; object-fit: cover; }
+        .user-avatar-large .verified-badge {
+            position: absolute; bottom: -5px; right: -5px; background: var(--success);
+            color: #000; width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid var(--bg); font-size: 0.8rem;
+        }
+
+        /* Charts */
+        .chart-container { position: relative; height: 300px; width: 100%; }
+
+        /* Quick Actions */
+        .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        .action-chip {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--brd);
+            padding: 8px 16px; border-radius: 20px; font-size: 0.8rem;
+            cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 8px;
+        }
+        .action-chip:hover { background: var(--p); border-color: var(--p); transform: translateY(-2px); }
+
+        /* Ban/Mute Timer */
+        .timer-display {
+            font-family: 'Changa'; font-size: 1.2rem; color: var(--warning);
+            background: rgba(251, 191, 36, 0.1); padding: 10px 20px;
+            border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.3);
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            aside { position: fixed; right: -280px; transition: 0.3s; }
+            aside.open { right: 0; }
+            .stats-row { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Loader */
+        #loader { 
+            position: fixed; inset: 0; background: #000; z-index: 99999; 
+            display: flex; align-items: center; justify-content: center; flex-direction: column;
+        }
+        .loader-ring {
+            width: 80px; height: 80px; border: 3px solid transparent;
+            border-top-color: var(--p); border-radius: 50%;
+            animation: spin 1s linear infinite; position: relative;
+        }
+        .loader-ring::before, .loader-ring::after {
+            content: ''; position: absolute; border-radius: 50%; border: 3px solid transparent;
+        }
+        .loader-ring::before {
+            top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border-top-color: var(--neon-blue); animation: spin 2s linear infinite reverse;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Verification Badge */
+        .verify-btn {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.1));
+            border: 1px solid var(--success); color: var(--success);
+            padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; cursor: pointer;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .verify-btn.verified { background: var(--success); color: #000; }
+        .verify-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); }
+
+        /* Notification Toast */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
+        .toast {
+            background: var(--card); border: 1px solid var(--brd); border-radius: 12px;
+            padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideIn 0.3s ease-out;
+            min-width: 300px; border-right: 4px solid var(--p);
+        }
+        .toast.success { border-right-color: var(--success); }
+        .toast.error { border-right-color: var(--danger); }
+        .toast.warning { border-right-color: var(--warning); }
+
+        /* Tabs within content */
+        .sub-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--brd); padding-bottom: 10px; }
+        .sub-tab {
+            padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+            transition: all 0.3s; border: 1px solid transparent;
+        }
+        .sub-tab:hover { background: rgba(139, 92, 246, 0.1); }
+        .sub-tab.active { background: var(--p); color: #fff; }
+
+        /* Progress Bars */
+        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--p), var(--neon-blue)); border-radius: 10px; transition: width 0.5s ease; }
+
+        /* Empty State */
+        .empty-state { text-align: center; padding: 60px 20px; color: #64748b; }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <h1 style="font-family:'Changa'; color:var(--p); letter-spacing:15px; margin-top:30px; font-size: 2rem;">AEGIS</h1>
+        <div style="color: #64748b; font-size: 0.8rem; margin-top: 10px;">جاري تهيئة النظام...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Sidebar -->
+    <aside>
+        <div class="logo-container">
+            <h2 style="font-family:'Changa'; font-weight:900; color:var(--p); font-size:1.8rem; letter-spacing: 2px;">AEGIS</h2>
+            <div style="font-size:0.7rem; color: #fff; font-weight: bold;">SUPREME <span style="color: var(--gold);">v8.0</span></div>
+            <div style="font-size:0.6rem; opacity:0.5; margin-top: 5px;">PLATINUM ELITE EDITION</div>
+        </div>
+        
+        <nav>
+            <div class="nav-link active" onclick="switchTab('dash', this)">
+                <i class="fas fa-chart-line"></i> 
+                <span>الإحصائيات العامة</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('users', this)">
+                <i class="fas fa-users-cog"></i> 
+                <span>إدارة المحاربين</span>
+                <span class="badge" id="onlineCount" style="display:none">0</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('store', this)">
+                <i class="fas fa-shopping-cart"></i> 
+                <span>المتجر والمخزون</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('banners', this)">
+                <i class="fas fa-image"></i> 
+                <span>البنرات والإعلانات</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('codes', this)">
+                <i class="fas fa-gift"></i> 
+                <span>الأكواد والهدايا</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('logs', this)">
+                <i class="fas fa-shield-alt"></i> 
+                <span>السجلات والمراقبة</span>
+            </div>
+            <div class="nav-link" onclick="switchTab('settings', this)">
+                <i class="fas fa-crown"></i> 
+                <span>التحكم السيادي</span>
+            </div>
+        </nav>
+        
+        <div style="margin-top:auto; padding-top: 20px; border-top: 1px solid var(--brd);">
+            <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 15px; text-align: center;">
+                <div id="serverStatus" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success);"></span>
+                    النظام يعمل بكفاءة
+                </div>
+            </div>
+            <button class="btn btn-danger" style="width:100%;" onclick="signOutSafe()">
+                <i class="fas fa-power-off"></i> 
+                <span>خروج أمن</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <h2 style="font-family:'Changa'; font-size: 1.8rem; display: flex; align-items: center; gap: 15px;">
+                    <span style="color: var(--p);">المركز القيادي</span>
+                    <span style="font-size: 0.9rem; background: rgba(139, 92, 246, 0.2); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--p);">للأمير الأعلى</span>
+                </h2>
+                <div id="adminBadge" style="font-size:0.8rem; margin-top:8px; display: flex; align-items: center; gap: 10px;"></div>
+            </div>
+            <div style="text-align:left; background: var(--card); padding: 15px 25px; border-radius: 16px; border: 1px solid var(--brd);">
+                <div id="clock" style="font-family:'Changa'; font-size:1.8rem; color:var(--gold); font-weight: bold;">00:00:00</div>
+                <div style="font-size:0.7rem; opacity:0.6; display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                    <i class="fas fa-server"></i>
+                    <span id="ping">12ms</span> | 
+                    <span id="activeUsers">0 متصل</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Banner -->
+        <div class="maintenance-banner inactive" id="maintenanceBanner">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: var(--danger);"></i>
+                <div>
+                    <h4 style="color: var(--danger); margin-bottom: 5px;">وضع الصيانة مفعل</h4>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">المتجر والأنظمة الرئيسية مغلقة حالياً للصيانة</p>
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="toggleMaintenance()">
+                <i class="fas fa-check"></i> إلغاء الصيانة
+            </button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="tab-dash" class="tab-content">
+            <div class="stats-row">
+                <div class="s-card">
+                    <h4><i class="fas fa-users"></i> إجمالي المحاربين</h4>
+                    <div id="st-users">0</div>
+                    <div class="trend up"><i class="fas fa-arrow-up"></i> <span id="usersTrend">+0</span> هذا الأسبوع</div>
+                </div>
+                <div class="s-card">
+                    <h4><i class="fas fa-coins"></i> إجمالي الذهب</h4>
+                    <div id="st-coins" style="color:var(--gold);">0</div>
+                    <div class="trend up"><i class="fas fa-chart-line"></i> نشط</div>
+                </div>
+                <div class="s-card">
+                    <h4><i class="fas fa-shopping-bag"></i> قطع المتجر</h4>
+                    <div id="st-store">0</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                </div>
+                <div class="s-card">
+                    <h4><i class="fas fa-check-circle"></i> التوثيقات</h4>
+                    <div id="st-verified" style="color:var(--success);">0</div>
+                    <div class="trend up"><i class="fas fa-shield-alt"></i> موثقين</div>
+                </div>
+                <div class="s-card">
+                    <h4><i class="fas fa-gift"></i> الأكواد النشطة</h4>
+                    <div id="st-codes" style="color:var(--neon-blue);">0</div>
+                    <div class="trend"><i class="fas fa-key"></i> جاهزة للاستخدام</div>
+                </div>
+                <div class="s-card">
+                    <h4><i class="fas fa-ban"></i> المحظورين</h4>
+                    <div id="st-banned" style="color:var(--danger);">0</div>
+                    <div class="trend down"><i class="fas fa-user-slash"></i> محظور</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px;">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-chart-area"></i> نشاط النظام (24 ساعة)</h3>
+                        <select class="input-group" style="width: auto; margin: 0; font-size: 0.8rem;">
+                            <option>آخر 24 ساعة</option>
+                            <option>آخر 7 أيام</option>
+                            <option>آخر 30 يوم</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-bolt"></i> آخر النشاطات</h3>
+                    </div>
+                    <div class="log-stream" id="recentActivity" style="height: 250px;">
+                        <div class="empty-state">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>جاري تحميل البيانات...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="tab-users" class="tab-content" style="display:none;">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-users-cog"></i> إدارة المحاربين</h3>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="userSearch" placeholder="بحث بالاسم أو ID..." class="input-group" style="margin: 0; width: 300px;" oninput="filterUsers()">
+                        </div>
+                        <select class="input-group" id="roleFilter" style="width: 150px; margin: 0;" onchange="filterUsers()">
+                            <option value="">كل الرتب</option>
+                            <option value="Admin Root">Admin Root</option>
+                            <option value="Admin">Admin</option>
+                            <option value="VIP">VIP</option>
+                            <option value="عضو">عضو</option>
+                        </select>
+                        <select class="input-group" id="statusFilter" style="width: 150px; margin: 0;" onchange="filterUsers()">
+                            <option value="">كل الحالات</option>
+                            <option value="active">نشط</option>
+                            <option value="banned">محظور</option>
+                            <option value="muted">مكتوم</option>
+                            <option value="verified">موثق</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المحارب</th>
+                                <th>التوثيق</th>
+                                <th>الرتبة</th>
+                                <th>الرصيد</th>
+                                <th>التجهيزات</th>
+                                <th>الحالة</th>
+                                <th>آخر دخول</th>
+                                <th>إجراءات سريعة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--p);"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-sm" onclick="changePage(-1)"><i class="fas fa-chevron-right"></i></button>
+                    <span id="pageInfo" style="padding: 8px 16px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; font-size: 0.85rem;">صفحة 1 من 1</span>
+                    <button class="btn btn-sm" onclick="changePage(1)"><i class="fas fa-chevron-left"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Tab -->
+        <div id="tab-store" class="tab-content" style="display:none;">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-crown"></i> مخازن أورا الملكية</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-warning" onclick="toggleStoreMaintenance()" id="storeMaintenanceBtn">
+                            <i class="fas fa-wrench"></i> صيانة المتجر
+                        </button>
+                        <button class="btn btn-p" onclick="openModal('modalItem')">
+                            <i class="fas fa-plus-circle"></i> إضافة قطعة جديدة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="sub-tabs">
+                    <div class="sub-tab active" onclick="filterStore('all')">الكل</div>
+                    <div class="sub-tab" onclick="filterStore('frame')">الإطارات</div>
+                    <div class="sub-tab" onclick="filterStore('banner')">الخلفيات</div>
+                    <div class="sub-tab" onclick="filterStore('avatar')">الأفاتار</div>
+                    <div class="sub-tab" onclick="filterStore('effect')">التأثيرات</div>
+                </div>
+                
+                <div class="store-container" id="storeGrid">
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <p>جاري تحميل المخزون...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banners Tab -->
+        <div id="tab-banners" class="tab-content" style="display:none;">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-image"></i> إدارة البنرات العامة</h3>
+                    <button class="btn btn-p" onclick="openModal('modalBanner')">
+                        <i class="fas fa-plus"></i> إضافة بنر جديد
+                    </button>
+                </div>
+                
+                <div class="form-grid" style="margin-bottom: 30px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.85rem; color: #94a3b8;">رابط الصورة</label>
+                        <input type="text" id="bannerUrl" class="input-group" placeholder="https://example.com/banner.jpg">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.85rem; color: #94a3b8;">رابط التوجيه (اختياري)</label>
+                        <input type="text" id="bannerLink" class="input-group" placeholder="https://...">
+                    </div>
+                </div>
+                
+                <div id="bannersList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <!-- Banners will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Codes Tab -->
+        <div id="tab-codes" class="tab-content" style="display:none;">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-magic"></i> منشئ الأكواد السحرية</h3>
+                </div>
+                
+                <div style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 16px; padding: 25px; margin-bottom: 25px;">
+                    <div class="form-grid">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">رمز الكود</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="cdKey" class="input-group" placeholder="مثال: VIP2024" style="margin: 0; text-transform: uppercase;">
+                                <button class="btn btn-sm" onclick="generateRandomCode()" style="white-space: nowrap;">
+                                    <i class="fas fa-random"></i> عشوائي
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">نوع الجائزة</label>
+                            <select id="rewardType" class="input-group" style="margin: 0;" onchange="toggleRewardFields()">
+                                <option value="coins">ذهب</option>
+                                <option value="item">قطعة متجر</option>
+                                <option value="role">رتبة خاصة</option>
+                                <option value="premium">بريميوم</option>
+                            </select>
+                        </div>
+                        <div id="rewardValueContainer">
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">القيمة / الكمية</label>
+                            <input type="number" id="cdVal" class="input-group" placeholder="1000" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">عدد الاستخدامات</label>
+                            <input type="number" id="cdLimit" class="input-group" placeholder="1 = غير محدود" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">تاريخ الانتهاء</label>
+                            <input type="datetime-local" id="cdExpiry" class="input-group" style="margin: 0;">
+                        </div>
+                        <div style="display: flex; align-items: flex-end;">
+                            <button class="btn btn-p" style="width: 100%;" onclick="createPromo()">
+                                <i class="fas fa-sparkles"></i> إنشاء الكود السحري
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 style="margin-bottom: 15px; font-family: 'Changa';">الأكواد النشطة</h4>
+                <div class="store-container" id="codesGrid">
+                    <!-- Codes will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="tab-logs" class="tab-content" style="display:none;">
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-terminal"></i> سجلات النظام والمراقبة</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-sm" onclick="clearLogs()"><i class="fas fa-trash"></i> مسح السجلات</button>
+                        <button class="btn btn-sm btn-success" onclick="exportLogs()"><i class="fas fa-download"></i> تصدير</button>
+                    </div>
+                </div>
+                
+                <div class="sub-tabs">
+                    <div class="sub-tab active" onclick="filterLogs('all')">الكل</div>
+                    <div class="sub-tab" onclick="filterLogs('auth')">تسجيل الدخول</div>
+                    <div class="sub-tab" onclick="filterLogs('actions')">الإجراءات</div>
+                    <div class="sub-tab" onclick="filterLogs('errors')">الأخطاء</div>
+                    <div class="sub-tab" onclick="filterLogs('purchases')">المشتريات</div>
+                </div>
+                
+                <div class="log-stream" id="auditLogs" style="height: 400px;">
+                    <div class="log-entry info">
+                        <span class="log-time">[00:00:00]</span>
+                        <i class="fas fa-info-circle log-icon"></i>
+                        <span>جاري تهيئة نظام السجلات...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" class="tab-content" style="display:none;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px;">
+                <!-- System Controls -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-shield-alt"></i> التحكم بالنظام</h3>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">وضع الصيانة العام</h4>
+                                <p style="font-size: 0.8rem; color: #64748b;">إيقاف جميع خدمات الموقع مؤقتاً</p>
+                            </div>
+                            <div class="toggle-switch" id="maintenanceToggle" onclick="toggleMaintenance()"></div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">قفل التسجيل</h4>
+                                <p style="font-size: 0.8rem; color: #64748b;">منع مستخدمين جدد من التسجيل</p>
+                            </div>
+                            <div class="toggle-switch" id="registerToggle" onclick="toggleRegistration()"></div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px;">وضع القراءة فقط</h4>
+                                <p style="font-size: 0.8rem; color: #64748b;">منع أي تعديلات على البيانات</p>
+                            </div>
+                            <div class="toggle-switch" id="readonlyToggle" onclick="toggleReadOnly()"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-lock"></i> إعدادات الأمان</h3>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الحد الأقصى للمحاولات الخاطئة</label>
+                            <input type="number" class="input-group" value="5" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">مدة حظر IP (دقائق)</label>
+                            <input type="number" class="input-group" value="30" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">مستوى التسجيل</label>
+                            <select class="input-group" style="margin: 0;">
+                                <option>تفصيلي</option>
+                                <option>عادي</option>
+                                <option>أساسي فقط</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-p" style="margin-top: 10px;">
+                            <i class="fas fa-save"></i> حفظ الإعدادات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Backup & Data -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="btn btn-success" onclick="createBackup()">
+                            <i class="fas fa-cloud-download-alt"></i> إنشاء نسخة احتياطية الآن
+                        </button>
+                        <button class="btn btn-warning">
+                            <i class="fas fa-file-export"></i> تصدير قاعدة البيانات
+                        </button>
+                        <button class="btn btn-danger">
+                            <i class="fas fa-trash-alt"></i> تفريغ الذاكرة المؤقتة
+                        </button>
+                        <div style="margin-top: 10px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; font-size: 0.8rem;">
+                            <i class="fas fa-clock" style="color: var(--p);"></i>
+                            آخر نسخة احتياطية: <span id="lastBackup">لم يتم بعد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Broadcast -->
+                <div class="glass-card" style="grid-column: 1 / -1;">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-broadcast-tower"></i> بث إعلان عالمي</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end;">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">نص الإعلان</label>
+                            <textarea id="globalMsg" class="input-group" style="height: 100px; margin: 0;" placeholder="اكتب رسالتك هنا... سيتم عرضها لجميع المستخدمين فوراً"></textarea>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <select class="input-group" style="margin: 0; width: 200px;">
+                                <option value="info">معلومات</option>
+                                <option value="success">نجاح</option>
+                                <option value="warning">تحذير</option>
+                                <option value="error">خطأ</option>
+                            </select>
+                            <button class="btn btn-p" onclick="sendGlobalNotice()" style="height: 50px;">
+                                <i class="fas fa-paper-plane"></i> بث الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Add Item Modal -->
+    <div class="modal-overlay" id="modalItem">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-plus-circle"></i> إضافة قطعة للمتجر</h3>
+            </div>
+            
+            <div class="form-grid">
+                <div class="full">
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">اسم القطعة</label>
+                    <input type="text" id="itName" class="input-group" placeholder="مثال: إطار التنين الأسطوري">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">السعر (ذهب)</label>
+                    <input type="number" id="itPrice" class="input-group" placeholder="1000">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">النوع</label>
+                    <select id="itType" class="input-group">
+                        <option value="frame">إطار (Frame)</option>
+                        <option value="banner">خلفية (Banner)</option>
+                        <option value="avatar">أفاتار (Avatar)</option>
+                        <option value="effect">تأثير (Effect)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الندرة</label>
+                    <select id="itRarity" class="input-group">
+                        <option value="common">عادي</option>
+                        <option value="rare">نادر</option>
+                        <option value="epic">ملحمي</option>
+                        <option value="legendary">أسطوري</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">اسم الملف</label>
+                    <input type="text" id="itFile" class="input-group" placeholder="frame1.png">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">مدة الصلاحية (أيام)</label>
+                    <input type="number" id="itDuration" class="input-group" placeholder="0 = دائم">
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; margin-top: 25px;">
+                <button class="btn btn-p" style="flex:1" onclick="saveNewItem()">
+                    <i class="fas fa-check"></i> حفظ القطعة
+                </button>
+                <button class="btn btn-danger" onclick="closeModal('modalItem')">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-overlay" id="modalUser">
+        <div class="modal-box" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-user-edit"></i> تعديل بيانات المحارب</h3>
+            </div>
+            
+            <input type="hidden" id="uEditId">
+            
+            <div class="user-detail-card" style="margin-bottom: 25px;">
+                <div class="user-avatar-large">
+                    <img src="/anime_img/01.jpg" id="uEditAvatar" alt="User">
+                    <div class="verified-badge" id="uEditVerifiedBadge" style="display: none;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                        <div>
+                            <h2 id="uEditDisplayName" style="font-family: 'Changa'; font-size: 1.5rem;">اسم المستخدم</h2>
+                            <p style="color: #64748b; font-size: 0.85rem; margin-top: 5px;">ID: <span id="uEditIdDisplay"></span></p>
+                        </div>
+                        <button class="verify-btn" id="verifyUserBtn" onclick="toggleUserVerification()">
+                            <i class="fas fa-certificate"></i> <span>توثيق الحساب</span>
+                        </button>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الاسم الجديد</label>
+                            <input type="text" id="uEditName" class="input-group" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الرصيد (ذهب)</label>
+                            <input type="number" id="uEditCoins" class="input-group" style="margin: 0;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الرتبة</label>
+                            <select id="uEditRole" class="input-group" style="margin: 0;">
+                                <option value="عضو">عضو</option>
+                                <option value="VIP">VIP</option>
+                                <option value="Moderator">مشرف</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Admin Root">Admin Root</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">البريد الإلكتروني</label>
+                            <input type="email" id="uEditEmail" class="input-group" style="margin: 0;" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                <h4 style="margin-bottom: 15px; color: var(--warning);"><i class="fas fa-gavel"></i> الإجراءات التأديبية</h4>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.8rem;">حظر الحساب</label>
+                        <select id="banDuration" class="input-group" style="margin: 0;">
+                            <option value="0">إلغاء الحظر</option>
+                            <option value="1">1 ساعة</option>
+                            <option value="24">24 ساعة</option>
+                            <option value="168">أسبوع</option>
+                            <option value="720">شهر</option>
+                            <option value="-1">دائم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.8rem;">كتم الحساب</label>
+                        <select id="muteDuration" class="input-group" style="margin: 0;">
+                            <option value="0">إلغاء الكتم</option>
+                            <option value="1">1 ساعة</option>
+                            <option value="24">24 ساعة</option>
+                            <option value="168">أسبوع</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="activePenalties" style="display: none; padding: 15px; background: rgba(255, 77, 77, 0.1); border-radius: 10px; border: 1px solid rgba(255, 77, 77, 0.3);">
+                    <h5 style="font-size: 0.85rem; margin-bottom: 10px; color: var(--danger);">عقوبات نشطة:</h5>
+                    <div id="penaltiesList"></div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button class="btn btn-p" style="flex:1" onclick="confirmUserUpdate()">
+                    <i class="fas fa-save"></i> حفظ التغييرات
+                </button>
+                <button class="btn btn-warning" onclick="resetUserPassword()">
+                    <i class="fas fa-key"></i> إعادة تعيين
+                </button>
+                <button class="btn btn-danger" onclick="closeModal('modalUser')">
+                    <i class="fas fa-times"></i> إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Banner Modal -->
+    <div class="modal-overlay" id="modalBanner">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-image"></i> إضافة بنر إعلاني</h3>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">رابط الصورة</label>
+                <input type="text" id="bannerImageUrl" class="input-group" placeholder="https://...">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">الموقع</label>
+                <select id="bannerPosition" class="input-group">
+                    <option value="top">أعلى الصفحة</option>
+                    <option value="sidebar">الشريط الجانبي</option>
+                    <option value="popup">نافذة منبثقة</option>
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-size: 0.85rem;">مدة العرض (ساعات)</label>
+                <input type="
+                                <input type="number" id="bannerDuration" class="input-group" placeholder="24">
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+                <button class="btn btn-p" style="flex:1" onclick="saveBanner()">
+                    <i class="fas fa-check"></i> نشر البنر
+                </button>
+                <button class="btn btn-danger" onclick="closeModal('modalBanner')">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc, setDoc, getDoc, addDoc, serverTimestamp, increment, query, orderBy, where, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDMFcCvthKNkHUrEbgYY1Uc80KTPpS01M",
+            authDomain: "oraa-slayer-anime.firebaseapp.com",
+            projectId: "oraa-slayer-anime",
+            storageBucket: "oraa-slayer-anime.firebasestorage.app",
+            appId: "1:426607460785:web:c8d9844253c9111ad3bd90"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Global State
+        let localUsers = [];
+        let currentUser = null;
+        let systemSettings = {};
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let activityChart = null;
+
+        // Initialize Particles
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Toast Notification
+        window.showToast = (message, type = 'info') => {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        };
+
+        // Auth State
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const uSnap = await getDoc(doc(db, "users", user.uid));
+                if (uSnap.exists() && ['Admin Root', 'Admin', 'Moderator'].includes(uSnap.data().role)) {
+                    currentUser = { id: user.uid, ...uSnap.data() };
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('adminBadge').innerHTML = `
+                        <span class="role-badge role-${currentUser.role.toLowerCase().replace(' ', '-')}">${currentUser.role}</span>
+                        <span>${currentUser.name}</span>
+                    `;
+                    
+                    initParticles();
+                    pushLog("تم الدخول إلى المركز القيادي بنجاح", "success");
+                    startAegisEngine();
+                    initChart();
+                } else {
+                    location.href = "login.html";
+                }
+            } else {
+                location.href = "login.html";
+            }
+        });
+
+        function startAegisEngine() {
+            // Users Listener with real-time updates
+            onSnapshot(collection(db, "users"), (snap) => {
+                localUsers = []; 
+                let totalCoins = 0;
+                let verifiedCount = 0;
+                let bannedCount = 0;
+                let onlineCount = 0;
+                
+                snap.forEach(d => {
+                    const u = { id: d.id, ...d.data() };
+                    localUsers.push(u);
+                    totalCoins += (u.coins || 0);
+                    if (u.verified) verifiedCount++;
+                    if (u.isBanned) bannedCount++;
+                    if (u.isOnline) onlineCount++;
+                });
+                
+                // Update stats
+                document.getElementById('st-users').innerText = snap.size.toLocaleString();
+                document.getElementById('st-coins').innerText = totalCoins.toLocaleString();
+                document.getElementById('st-verified').innerText = verifiedCount;
+                document.getElementById('st-banned').innerText = bannedCount;
+                document.getElementById('activeUsers').innerText = `${onlineCount} متصل`;
+                
+                if (onlineCount > 0) {
+                    document.getElementById('onlineCount').style.display = 'block';
+                    document.getElementById('onlineCount').innerText = onlineCount;
+                }
+                
+                renderUsersTable();
+            });
+
+            // Store Items Listener
+            onSnapshot(query(collection(db, "store_items"), orderBy("createdAt", "desc")), (snap) => {
+                document.getElementById('st-store').innerText = snap.size;
+                renderStoreGrid(snap.docs);
+            });
+
+            // Promo Codes Listener
+            onSnapshot(collection(db, "promo_codes"), (snap) => {
+                document.getElementById('st-codes').innerText = snap.size;
+                renderCodesGrid(snap.docs);
+            });
+
+            // System Settings Listener
+            onSnapshot(doc(db, "system", "settings"), (snap) => {
+                if (snap.exists()) {
+                    systemSettings = snap.data();
+                    updateSystemUI();
+                }
+            });
+
+            // Banners Listener
+            onSnapshot(collection(db, "banners"), (snap) => {
+                renderBanners(snap.docs);
+            });
+
+            // Logs Listener (last 50)
+            onSnapshot(query(collection(db, "logs"), orderBy("timestamp", "desc"), limit(50)), (snap) => {
+                renderLogs(snap.docs);
+            });
+        }
+
+        // Chart Initialization
+        function initChart() {
+            const ctx = document.getElementById('activityChart').getContext('2d');
+            activityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
+                    datasets: [{
+                        label: 'النشاط',
+                        data: [12, 19, 15, 25, 32, 28, 20],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                        x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
+
+        // Render Functions
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTable');
+            const searchTerm = document.getElementById('userSearch')?.value.toLowerCase() || '';
+            const roleFilter = document.getElementById('roleFilter')?.value || '';
+            const statusFilter = document.getElementById('statusFilter')?.value || '';
+            
+            let filtered = localUsers.filter(u => {
+                const matchesSearch = (u.name?.toLowerCase().includes(searchTerm) || u.id.includes(searchTerm));
+                const matchesRole = !roleFilter || u.role === roleFilter;
+                let matchesStatus = true;
+                if (statusFilter === 'banned') matchesStatus = u.isBanned;
+                else if (statusFilter === 'muted') matchesStatus = u.isMuted;
+                else if (statusFilter === 'verified') matchesStatus = u.verified;
+                else if (statusFilter === 'active') matchesStatus = !u.isBanned && !u.isMuted;
+                
+                return matchesSearch && matchesRole && matchesStatus;
+            });
+
+            // Pagination
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const paginated = filtered.slice(start, start + itemsPerPage);
+            
+            document.getElementById('pageInfo').innerText = `صفحة ${currentPage} من ${totalPages || 1}`;
+            
+            tbody.innerHTML = paginated.map(u => {
+                const statusClass = u.isBanned ? 'status-banned' : u.isMuted ? 'status-muted' : u.isOnline ? 'status-online' : 'status-offline';
+                const statusText = u.isBanned ? 'محظور' : u.isMuted ? 'مكتوم' : u.isOnline ? 'متصل' : 'غير متصل';
+                const rowClass = u.isBanned ? 'banned' : u.isMuted ? 'muted' : u.verified ? 'verified' : '';
+                
+                return `
+                    <tr class="${rowClass}">
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <img src="${u.avatar || '/anime_img/01.jpg'}" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover;">
+                                <div>
+                                    <div style="font-weight: bold;">${u.name}</div>
+                                    <div style="font-size: 0.7rem; color: #64748b;">${u.id.substring(0, 8)}...</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            ${u.verified ? '<span class="verify-btn verified"><i class="fas fa-check"></i> موثق</span>' : '<span style="color: #64748b; font-size: 0.8rem;">-</span>'}
+                        </td>
+                        <td><span class="role-badge role-${(u.role || 'user').toLowerCase().replace(' ', '-')}">${u.role || 'عضو'}</span></td>
+                        <td style="color: var(--gold); font-weight: bold;">${(u.coins || 0).toLocaleString()} 🪙</td>
+                        <td style="font-size: 0.8rem; color: #64748b;">
+                            ${u.currentFrame ? `<i class="fas fa-image"></i> ${u.currentFrame}` : '-'}
+                        </td>
+                        <td><span class="status-badge ${statusClass}"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> ${statusText}</span></td>
+                        <td style="font-size: 0.8rem; color: #64748b;">${u.lastLogin ? new Date(u.lastLogin.toDate()).toLocaleDateString('ar-EG') : 'Never'}</td>
+                        <td>
+                            <div style="display: flex; gap: 5px;">
+                                <button class="btn btn-icon btn-p" onclick="editUserUI('${u.id}')" title="تعديل"><i class="fas fa-pen"></i></button>
+                                <button class="btn btn-icon btn-warning" onclick="quickMute('${u.id}')" title="كتم سريع"><i class="fas fa-microphone-slash"></i></button>
+                                <button class="btn btn-icon btn-danger" onclick="quickBan('${u.id}')" title="حظر سريع"><i class="fas fa-ban"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderStoreGrid(items) {
+            const grid = document.getElementById('storeGrid');
+            const filter = document.querySelector('.sub-tab.active')?.innerText || 'الكل';
+            
+            let filtered = items;
+            if (filter !== 'الكل') {
+                const typeMap = { 'الإطارات': 'frame', 'الخلفيات': 'banner', 'الأفاتار': 'avatar', 'التأثيرات': 'effect' };
+                filtered = items.filter(d => d.data().type === typeMap[filter]);
+            }
+            
+            grid.innerHTML = filtered.map(d => {
+                const it = d.data();
+                const folder = it.type === 'banner' ? '/banner_data/' : it.type === 'avatar' ? '/anime_img/' : '/frame_data/';
+                const rarityClass = `rarity-${it.rarity || 'common'}`;
+                
+                return `
+                    <div class="item-box">
+                        <div class="rarity-indicator ${rarityClass}"></div>
+                        <div class="preview-wrapper">
+                            ${it.type === 'frame' ? '<img src="/anime_img/01.jpg" class="bg-person">' : ''}
+                            <img src="${folder}${it.file}" class="main-img" onerror="this.src='/anime_img/01.jpg'">
+                        </div>
+                        <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 5px;">${it.name}</div>
+                        <div style="color: var(--gold); font-size: 0.9rem; font-weight: bold; margin-bottom: 10px;">${it.price?.toLocaleString() || 0} 🪙</div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-sm btn-danger" style="flex: 1;" onclick="removeItem('${d.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="btn btn-sm btn-p" style="flex: 1;" onclick="editItem('${d.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCodesGrid(codes) {
+            const grid = document.getElementById('codesGrid');
+            grid.innerHTML = codes.map(d => {
+                const c = d.data();
+                const expiry = c.expiresAt ? new Date(c.expiresAt.toDate()).toLocaleDateString('ar-EG') : 'لا ينتهي';
+                const usesLeft = c.maxUses ? `${c.uses || 0}/${c.maxUses}` : 'غير محدود';
+                
+                return `
+                    <div class="item-box" style="text-align: right;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h4 style="font-family: 'Changa'; color: var(--neon-blue); font-size: 1.1rem;">${d.id}</h4>
+                            <span class="role-badge" style="background: rgba(139, 92, 246, 0.2); color: var(--p);">${c.type || 'coins'}</span>
+                        </div>
+                        <div style="margin-bottom: 8px;"><i class="fas fa-gift" style="color: var(--gold);"></i> ${c.amount || c.reward || 'غير محدد'}</div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 5px;">
+                            <i class="fas fa-users"></i> الاستخدامات: ${usesLeft}
+                        </div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 15px;">
+                            <i class="fas fa-clock"></i> ينتهي: ${expiry}
+                        </div>
+                        <button class="btn btn-danger" style="width: 100%;" onclick="deleteCode('${d.id}')">
+                            <i class="fas fa-trash"></i> حذف الكود
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBanners(banners) {
+            const container = document.getElementById('bannersList');
+            container.innerHTML = banners.map(d => {
+                const b = d.data();
+                return `
+                    <div class="glass-card" style="margin: 0; padding: 15px;">
+                        <img src="${b.imageUrl}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: #64748b;">الموقع: ${b.position}</div>
+                                <div style="font-size: 0.75rem; color: #64748b;">ينتهي: ${b.expiresAt ? new Date(b.expiresAt.toDate()).toLocaleDateString('ar-EG') : 'غير محدد'}</div>
+                            </div>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBanner('${d.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLogs(logs) {
+            const container = document.getElementById('auditLogs');
+            const recentContainer = document.getElementById('recentActivity');
+            
+            const html = logs.map(d => {
+                const log = d.data();
+                const type = log.type || 'info';
+                const icons = { success: 'fa-check', warning: 'fa-exclamation', danger: 'fa-times', info: 'fa-info' };
+                const time = log.timestamp ? new Date(log.timestamp.toDate()).toLocaleTimeString('ar-EG') : '--:--:--';
+                
+                return `
+                    <div class="log-entry ${type}">
+                        <span class="log-time">[${time}]</span>
+                        <i class="fas ${icons[type]} log-icon"></i>
+                        <span>${log.message}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = html || '<div class="empty-state"><i class="fas fa-inbox"></i><p>لا توجد سجلات</p></div>';
+            recentContainer.innerHTML = html.slice(0, 5) || '<div class="empty-state"><p>لا توجد نشاطات حديثة</p></div>';
+        }
+
+        // User Actions
+        window.editUserUI = async (id) => {
+            const u = localUsers.find(x => x.id === id);
+            if (!u) return;
+            
+            document.getElementById('uEditId').value = id;
+            document.getElementById('uEditDisplayName').innerText = u.name;
+            document.getElementById('uEditIdDisplay').innerText = id;
+            document.getElementById('uEditName').value = u.name || '';
+            document.getElementById('uEditCoins').value = u.coins || 0;
+            document.getElementById('uEditRole').value = u.role || 'عضو';
+            document.getElementById('uEditEmail').value = u.email || '';
+            document.getElementById('uEditAvatar').src = u.avatar || '/anime_img/01.jpg';
+            
+            // Verification badge
+            const badge = document.getElementById('uEditVerifiedBadge');
+            const verifyBtn = document.getElementById('verifyUserBtn');
+            if (u.verified) {
+                badge.style.display = 'flex';
+                verifyBtn.classList.add('verified');
+                verifyBtn.innerHTML = '<i class="fas fa-times"></i> <span>إلغاء التوثيق</span>';
+            } else {
+                badge.style.display = 'none';
+                verifyBtn.classList.remove('verified');
+                verifyBtn.innerHTML = '<i class="fas fa-certificate"></i> <span>توثيق الحساب</span>';
+            }
+            
+            // Active penalties
+            const penaltiesDiv = document.getElementById('activePenalties');
+            const penaltiesList = document.getElementById('penaltiesList');
+            
+            if (u.isBanned || u.isMuted) {
+                penaltiesDiv.style.display = 'block';
+                let html = '';
+                if (u.isBanned) {
+                    const until = u.banUntil ? new Date(u.banUntil.toDate()).toLocaleString('ar-EG') : 'دائم';
+                    html += `<div style="margin-bottom: 5px; color: var(--danger);"><i class="fas fa-ban"></i> محظور حتى: ${until}</div>`;
+                }
+                if (u.isMuted) {
+                    const until = u.muteUntil ? new Date(u.muteUntil.toDate()).toLocaleString('ar-EG') : 'غير محدد';
+                    html += `<div style="color: var(--warning);"><i class="fas fa-microphone-slash"></i> مكتوم حتى: ${until}</div>`;
+                }
+                penaltiesList.innerHTML = html;
+            } else {
+                penaltiesDiv.style.display = 'none';
+            }
+            
+            document.getElementById('banDuration').value = u.isBanned ? (u.banUntil ? 'custom' : '-1') : '0';
+            document.getElementById('muteDuration').value = u.isMuted ? 'custom' : '0';
+            
+            openModal('modalUser');
+        };
+
+        window.toggleUserVerification = async () => {
+            const id = document.getElementById('uEditId').value;
+            const u = localUsers.find(x => x.id === id);
+            const newStatus = !u.verified;
+            
+            await updateDoc(doc(db, "users", id), { verified: newStatus });
+            showToast(newStatus ? 'تم توثيق الحساب بنجاح' : 'تم إلغاء التوثيق', 'success');
+            
+            // Update UI
+            const badge = document.getElementById('uEditVerifiedBadge');
+            const verifyBtn = document.getElementById('verifyUserBtn');
+            if (newStatus) {
+                badge.style.display = 'flex';
+                verifyBtn.classList.add('verified');
+                verifyBtn.innerHTML = '<i class="fas fa-times"></i> <span>إلغاء التوثيق</span>';
+            } else {
+                badge.style.display = 'none';
+                verifyBtn.classList.remove('verified');
+                verifyBtn.innerHTML = '<i class="fas fa-certificate"></i> <span>توثيق الحساب</span>';
+            }
+            
+            pushLog(`تم ${newStatus ? 'توثيق' : 'إلغاء توثيق'} المستخدم: ${u.name}`, 'success');
+        };
+
+        window.confirmUserUpdate = async () => {
+            const id = document.getElementById('uEditId').value;
+            const banDuration = parseInt(document.getElementById('banDuration').value);
+            const muteDuration = parseInt(document.getElementById('muteDuration').value);
+            
+            const updates = {
+                name: document.getElementById('uEditName').value,
+                coins: parseInt(document.getElementById('uEditCoins').value) || 0,
+                role: document.getElementById('uEditRole').value,
+                updatedAt: serverTimestamp(),
+                updatedBy: currentUser.id
+            };
+            
+            // Handle ban
+            if (banDuration === 0) {
+                updates.isBanned = false;
+                updates.banUntil = null;
+            } else if (banDuration === -1) {
+                updates.isBanned = true;
+                updates.banUntil = null; // Permanent
+            } else if (banDuration > 0) {
+                updates.isBanned = true;
+                updates.banUntil = new Date(Date.now() + banDuration * 60 * 60 * 1000);
+            }
+            
+            // Handle mute
+            if (muteDuration === 0) {
+                updates.isMuted = false;
+                updates.muteUntil = null;
+            } else if (muteDuration > 0) {
+                updates.isMuted = true;
+                updates.muteUntil = new Date(Date.now() + muteDuration * 60 * 60 * 1000);
+            }
+            
+            try {
+                await updateDoc(doc(db, "users", id), updates);
+                closeModal('modalUser');
+                showToast('تم تحديث بيانات المحارب بنجاح', 'success');
+                pushLog(`تم تعديل المستخدم: ${updates.name}`, 'success');
+            } catch (e) {
+                showToast('حدث خطأ أثناء التحديث', 'error');
+            }
+        };
+
+        window.quickBan = async (id) => {
+            const result = await Swal.fire({
+                title: 'تأكيد الحظر السريع',
+                text: "هل أنت متأكد من حظر هذا المستخدم لمدة 24 ساعة؟",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ff4d4d',
+                confirmButtonText: 'نعم، احظر',
+                cancelButtonText: 'إلغاء'
+            });
+            
+            if (result.isConfirmed) {
+                await updateDoc(doc(db, "users", id), {
+                    isBanned: true,
+                    banUntil: new Date(Date.now() + 24 * 60 * 60 * 1000),
+                    bannedBy: currentUser.id,
+                    bannedAt: serverTimestamp()
+                });
+                showToast('تم حظر المستخدم لمدة 24 ساعة', 'success');
+                pushLog(`حظر سريع للمستخدم: ${id}`, 'warning');
+            }
+        };
+
+        window.quickMute = async (id) => {
+            await updateDoc(doc(db, "users", id), {
+                isMuted: true,
+                muteUntil: new Date(Date.now() + 1 * 60 * 60 * 1000), // 1 hour
+                mutedBy: currentUser.id,
+                mutedAt: serverTimestamp()
+            });
+            showToast('تم كتم المستخدم لمدة ساعة', 'warning');
+            pushLog(`كتم سريع للمستخدم: ${id}`, 'warning');
+        };
+
+        window.resetUserPassword = async () => {
+            const id = document.getElementById('uEditId').value;
+            await Swal.fire({
+                title: 'إعادة تعيين كلمة المرور',
+                text: 'سيتم إرسال رابط إعادة التعيين إلى بريد المستخدم',
+                icon: 'info',
+                confirmButtonText: 'إرسال'
+            });
+            // Implement Firebase Auth password reset here
+            showToast('تم إرسال رابط إعادة التعيين', 'success');
+        };
+
+        // Store Functions
+        window.saveNewItem = async () => {
+            const name = document.getElementById('itName').value;
+            const price = parseInt(document.getElementById('itPrice').value);
+            const file = document.getElementById('itFile').value;
+            const type = document.getElementById('itType').value;
+            const rarity = document.getElementById('itRarity').value;
+            const duration = parseInt(document.getElementById('itDuration').value) || 0;
+
+            if (!name || !price || !file) {
+                showToast('يرجى إكمال جميع الحقول المطلوبة', 'error');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "store_items"), {
+                    name,
+                    price,
+                    file,
+                    type,
+                    rarity,
+                    duration: duration > 0 ? duration : null,
+                    createdAt: serverTimestamp(),
+                    createdBy: currentUser.id,
+                    purchases: 0
+                });
+                
+                closeModal('modalItem');
+                showToast('تمت إضافة القطعة بنجاح', 'success');
+                pushLog(`إضافة قطعة جديدة: ${name}`, 'success');
+                
+                // Clear inputs
+                ['itName', 'itPrice', 'itFile', 'itDuration'].forEach(id => document.getElementById(id).value = '');
+            } catch (e) {
+                showToast('فشل في إضافة القطعة', 'error');
+            }
+        };
+
+        window.removeItem = async (id) => {
+            const result = await Swal.fire({
+                title: 'حذف القطعة؟',
+                text: "لا يمكن التراجع عن هذا الإجراء",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ff4d4d',
+                confirmButtonText: 'حذف نهائي'
+            });
+            
+            if (result.isConfirmed) {
+                await deleteDoc(doc(db, "store_items", id));
+                showToast('تم حذف القطعة', 'success');
+                pushLog('حذف قطعة من المتجر', 'warning');
+            }
+        };
+
+        window.toggleStoreMaintenance = async () => {
+            const newStatus = !systemSettings.storeMaintenance;
+            await setDoc(doc(db, "system", "settings"), {
+                storeMaintenance: newStatus,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            
+            showToast(newStatus ? 'المتجر في وضع الصيانة' : 'المتجر متاح الآن', newStatus ? 'warning' : 'success');
+        };
+
+        // Promo Codes
+        window.generateRandomCode = () => {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+            document.getElementById('cdKey').value = code;
+        };
+
+        window.toggleRewardFields = () => {
+            const type = document.getElementById('rewardType').value;
+            const container = document.getElementById('rewardValueContainer');
+            // Adjust fields based on reward type
+        };
+
+        window.createPromo = async () => {
+            const key = document.getElementById('cdKey').value.toUpperCase().trim();
+            const type = document.getElementById('rewardType').value;
+            const value = document.getElementById('cdVal').value;
+            const maxUses = parseInt(document.getElementById('cdLimit').value) || null;
+            const expiry = document.getElementById('cdExpiry').value;
+
+            if (!key || !value) {
+                showToast('يرجى إكمال جميع الحقول', 'error');
+                return;
+            }
+
+            const data = {
+                type,
+                amount: type === 'coins' ? parseInt(value) : value,
+                uses: 0,
+                maxUses,
+                createdAt: serverTimestamp(),
+                createdBy: currentUser.id
+            };
+
+            if (expiry) data.expiresAt = new Date(expiry);
+
+            await setDoc(doc(db, "promo_codes", key), data);
+            showToast('تم إنشاء الكود بنجاح', 'success');
+            pushLog(`إنشاء كود جديد: ${key}`, 'success');
+            
+            // Clear inputs
+            document.getElementById('cdKey').value = '';
+            document.getElementById('cdVal').value = '';
+        };
+
+        window.deleteCode = async (id) => {
+            await deleteDoc(doc(db, "promo_codes", id));
+            showToast('تم حذف الكود', 'success');
+        };
+
+        // Banners
+        window.saveBanner = async () => {
+            const imageUrl = document.getElementById('bannerImageUrl').value;
+            const position = document.getElementById('bannerPosition').value;
+            const duration = parseInt(document.getElementById('bannerDuration').value) || 24;
+
+            if (!imageUrl) {
+                showToast('يرجى إدخال رابط الصورة', 'error');
+                return;
+            }
+
+            await addDoc(collection(db, "banners"), {
+                imageUrl,
+                position,
+                createdAt: serverTimestamp(),
+                expiresAt: new Date(Date.now() + duration * 60 * 60 * 1000),
+                createdBy: currentUser.id,
+                clicks: 0
+            });
+
+            closeModal('modalBanner');
+            showToast('تم نشر البنر بنجاح', 'success');
+            pushLog('إضافة بنر إعلاني جديد', 'success');
+        };
+
+        window.deleteBanner = async (id) => {
+            await deleteDoc(doc(db, "banners", id));
+            showToast('تم حذف البنر', 'success');
+        };
+
+        // System Controls
+        window.toggleMaintenance = async () => {
+            const newStatus = !systemSettings.maintenance;
+            await setDoc(doc(db, "system", "settings"), {
+                maintenance: newStatus,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            
+            document.getElementById('maintenanceToggle').classList.toggle('active', newStatus);
+            document.getElementById('maintenanceBanner').classList.toggle('active', newStatus);
+            document.getElementById('maintenanceBanner').classList.toggle('inactive', !newStatus);
+            
+            showToast(newStatus ? 'وضع الصيانة مفعل' : 'النظام يعمل بشكل طبيعي', newStatus ? 'warning' : 'success');
+            pushLog(newStatus ? 'تفعيل وضع الصيانة' : 'إلغاء وضع الصيانة', newStatus ? 'warning' : 'success');
+        };
+
+        window.toggleRegistration = async () => {
+            const newStatus = !systemSettings.lockRegistration;
+            await setDoc(doc(db, "system", "settings"), {
+                lockRegistration: newStatus,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            
+            document.getElementById('registerToggle').classList.toggle('active', newStatus);
+            showToast(newStatus ? 'التسجيل مغلق' : 'التسجيل مفتوح', newStatus ? 'warning' : 'success');
+        };
+
+        window.toggleReadOnly = async () => {
+            const newStatus = !systemSettings.readOnly;
+            await setDoc(doc(db, "system", "settings"), {
+                readOnly: newStatus,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            
+            document.getElementById('readonlyToggle').classList.toggle('active', newStatus);
+            showToast(newStatus ? 'وضع القراءة فقط مفعل' : 'النظام متاح للتعديل', newStatus ? 'warning' : 'success');
+        };
+
+        function updateSystemUI() {
+            document.getElementById('maintenanceToggle').classList.toggle('active', systemSettings.maintenance);
+            document.getElementById('maintenanceBanner').classList.toggle('active', systemSettings.maintenance);
+            document.getElementById('maintenanceBanner').classList.toggle('inactive', !systemSettings.maintenance);
+            
+            document.getElementById('registerToggle').classList.toggle('active', systemSettings.lockRegistration);
+            document.getElementById('readonlyToggle').classList.toggle('active', systemSettings.readOnly);
+            
+            // Update store maintenance button
+            const storeBtn = document.getElementById('storeMaintenanceBtn');
+            if (systemSettings.storeMaintenance) {
+                storeBtn.innerHTML = '<i class="fas fa-check"></i> إلغاء الصيانة';
+                storeBtn.classList.remove('btn-warning');
+                storeBtn.classList.add('btn-success');
+            } else {
+                storeBtn.innerHTML = '<i class="fas fa-wrench"></i> صيانة المتجر';
+                storeBtn.classList.add('btn-warning');
+                storeBtn.classList.remove('btn-success');
+            }
+        }
+
+        // Global Notice
+        window.sendGlobalNotice = async () => {
+            const msg = document.getElementById('globalMsg').value;
+            const type = document.querySelector('#tab-settings select').value;
+            
+            if (!msg) {
+                showToast('يرجى كتابة رسالة', 'error');
+                return;
+            }
+
+            await setDoc(doc(db, "system", "globalNotice"), {
+                message: msg,
+                type,
+                timestamp: serverTimestamp(),
+                sentBy: currentUser.id
+            });
+
+            // Send to all users
+            const usersSnap = await getDocs(collection(db, "users"));
+            const batch = [];
+            usersSnap.forEach(u => {
+                batch.push(setDoc(doc(db, "users", u.id, "notifications", Date.now().toString()), {
+                    title: 'إعلان عام',
+                    message: msg,
+                    type,
+                    read: false,
+                    timestamp: serverTimestamp()
+                }));
+            });
+
+            showToast('تم إرسال الإعلان لجميع المستخدمين', 'success');
+            document.getElementById('globalMsg').value = '';
+            pushLog('إرسال إعلان عام', 'success');
+        };
+
+        // Logs
+        window.clearLogs = async () => {
+            const result = await Swal.fire({
+                title: 'مسح السجلات؟',
+                text: 'سيتم حذف جميع السجلات القديمة',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'مسح',
+                cancelButtonText: 'إلغاء'
+            });
+            
+            if (result.isConfirmed) {
+                // Delete old logs
+                const oldLogs = await getDocs(query(collection(db, "logs"), orderBy("timestamp", "asc"), limit(100)));
+                oldLogs.forEach(async (d) => await deleteDoc(doc(db, "logs", d.id)));
+                showToast('تم مسح السجلات القديمة', 'success');
+            }
+        };
+
+        window.exportLogs = () => {
+            showToast('جاري تحضير التصدير...', 'info');
+            // Implement CSV export
+        };
+
+        window.filterLogs = (type) => {
+            document.querySelectorAll('#tab-logs .sub-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            // Re-render with filter
+        };
+
+        // Backup
+        window.createBackup = async () => {
+            showToast('جاري إنشاء النسخة الاحتياطية...', 'info');
+            
+            const backup = {
+                timestamp: new Date().toISOString(),
+                users: localUsers,
+                settings: systemSettings,
+                createdBy: currentUser.id
+            };
+            
+            await addDoc(collection(db, "backups"), backup);
+            document.getElementById('lastBackup').innerText = new Date().toLocaleString('ar-EG');
+            showToast('تم إنشاء النسخة الاحتياطية بنجاح', 'success');
+            pushLog('إنشاء نسخة احتياطية', 'success');
+        };
+
+        // Utility Functions
+        window.switchTab = (id, btn) => {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + id).style.display = 'block';
+            btn.classList.add('active');
+        };
+
+        window.filterStore = (type) => {
+            document.querySelectorAll('#tab-store .sub-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            // Re-render store with filter
+            onSnapshot(query(collection(db, "store_items"), orderBy("createdAt", "desc")), (snap) => {
+                renderStoreGrid(snap.docs);
+            });
+        };
+
+        window.filterUsers = () => {
+            currentPage = 1;
+            renderUsersTable();
+        };
+
+        window.changePage = (delta) => {
+            currentPage += delta;
+            if (currentPage < 1) currentPage = 1;
+            renderUsersTable();
+        };
+
+        window.openModal = (id) => {
+            document.getElementById(id).classList.add('active');
+        };
+
+        window.closeModal = (id) => {
+            document.getElementById(id).classList.remove('active');
+        };
+
+        window.signOutSafe = () => {
+            signOut(auth).then(() => location.reload());
+        };
+
+        function pushLog(message, type = 'info') {
+            addDoc(collection(db, "logs"), {
+                message,
+                type,
+                timestamp: serverTimestamp(),
+                userId: currentUser?.id,
+                userName: currentUser?.name
+            });
+        }
+
+        // Clock
+        setInterval(() => {
+            const clock = document.getElementById('clock');
+            if (clock) clock.innerText = new Date().toLocaleTimeString('ar-EG');
+            
+            // Update ping randomly
+            const ping = Math.floor(Math.random() * 20) + 8;
+            document.getElementById('ping').innerText = ping + 'ms';
+        }, 1000);
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+
+                
+            

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Aegis Alpha - Dashboard Reports</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #8B7BFF;
+            --danger: #FF4D4D;
+            --bg-dark: #0F0F25;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            margin: 0; padding: 20px;
+            background-image: radial-gradient(circle at top right, rgba(139, 123, 255, 0.1), transparent);
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .stats-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px; margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg); padding: 15px; border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1); text-align: center;
+        }
+
+        .stat-card i { color: var(--primary); font-size: 1.5rem; margin-bottom: 10px; }
+        .stat-card h3 { font-size: 1.2rem; margin: 5px 0; }
+
+        .reports-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--card-bg); border-radius: 20px; padding: 20px;
+            border-right: 5px solid var(--danger); position: relative;
+            backdrop-filter: blur(10px); transition: 0.3s;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .report-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.08); }
+
+        .anime-name { color: var(--primary); font-weight: 900; font-size: 1.1rem; }
+        .user-mail { font-size: 0.8rem; color: #aaa; margin-bottom: 10px; display: block; }
+        .report-desc { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; font-size: 0.85rem; margin: 10px 0; }
+        
+        .time { font-size: 0.7rem; color: #666; position: absolute; top: 20px; left: 20px; }
+
+        .action-btn {
+            background: var(--danger); color: white; border: none; padding: 8px 15px;
+            border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: bold;
+            width: 100%; margin-top: 10px; transition: 0.3s;
+        }
+
+        .action-btn:hover { opacity: 0.8; }
+        .empty-state { text-align: center; padding: 50px; color: #666; grid-column: 1/-1; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1 style="font-size: 1.5rem;">لوحة بلاغات <span style="color:var(--primary)">Aegis Alpha</span></h1>
+            <p style="font-size: 0.8rem; color: #888;">مراقبة مشاكل الحلقات والروابط</p>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-shield-halved" style="font-size: 2rem; color: var(--primary);"></i>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <i class="fas fa-bug"></i>
+            <h3 id="totalReports">0</h3>
+            <span>إجمالي البلاغات</span>
+        </div>
+    </div>
+
+    <main class="reports-grid" id="reportsContainer">
+        <div class="empty-state">جاري جلب البلاغات من Aegis Engine...</div>
+    </main>
+
+    <script type="module">
+        // 🛠️ استخدام نفس إصدار صفحة المشاهدة لضمان التوافق
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ✅ تم ربط نفس إعدادات مشروعك Orra-Slayer
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDMFcCvthKNkHUrEbgYY1Uc80KTPpS01M",
+            authDomain: "oraa-slayer-anime.firebaseapp.com",
+            projectId: "oraa-slayer-anime",
+            appId: "1:426607460785:web:c8d9844253c9111ad3bd90"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const reportsContainer = document.getElementById('reportsContainer');
+        const totalReportsTxt = document.getElementById('totalReports');
+
+        // جلب البلاغات
+        const q = query(collection(db, "reports"), orderBy("timestamp", "desc"));
+
+        onSnapshot(q, (snapshot) => {
+            reportsContainer.innerHTML = "";
+            totalReportsTxt.innerText = snapshot.size;
+
+            if (snapshot.empty) {
+                reportsContainer.innerHTML = '<div class="empty-state">لا توجد بلاغات حالياً. عمل جيد! 😎</div>';
+                return;
+            }
+
+            snapshot.forEach((reportDoc) => {
+                const data = reportDoc.data();
+                const date = data.timestamp?.toDate().toLocaleString('ar-EG') || "الآن";
+
+                const card = document.createElement('div');
+                card.className = 'report-card';
+                card.innerHTML = `
+                    <span class="time">${date}</span>
+                    <div class="anime-name"><i class="fas fa-tv"></i> ${data.animeName || 'غير معروف'}</div>
+                    <span class="user-mail"><i class="fas fa-user"></i> الحلقة: ${data.episode || '؟'}</span>
+                    
+                    <div style="margin-top:10px;">
+                        <b style="font-size:0.8rem; color:var(--danger)">الحالة:</b>
+                        <div class="report-desc">${data.issueType}</div>
+                    </div>
+
+                    <button class="action-btn" data-id="${reportDoc.id}">
+                        <i class="fas fa-check"></i> تم الحل (حذف)
+                    </button>
+                `;
+                reportsContainer.appendChild(card);
+            });
+
+            // ربط أزرار الحذف بشكل صحيح داخل Module
+            document.querySelectorAll('.action-btn').forEach(btn => {
+                btn.onclick = async () => {
+                    const id = btn.getAttribute('data-id');
+                    if(confirm('هل تم حل المشكلة وتريد حذف البلاغ؟')) {
+                        await deleteDoc(doc(db, "reports", id));
+                    }
+                };
+            });
+        });
+    </script>
+</body>
+</html>

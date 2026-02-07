@@ -1,0 +1,63 @@
+{
+  "id": "Gachiakuta_Season_1",
+  "title": "Gachiakuta",
+  "description": "في عالم حيث يتم نفي المنبوذين إلى الهاوية مع نفايات المجتمع، يجب على الشاب رودو البقاء على قيد الحياة واستخدام قدرات 'الجاشياكوتا' للانتقام وتغيير النظام.",
+  "poster": "https://example.com/gachiakuta_poster.jpg", 
+  "episodes": [
+    {
+      "epNum": 1,
+      "title": "الهاوية والمنفي",
+      "servers": [
+        {
+          "name": "Direct Core",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1ESX2sBXH6vql7xEjsHLqAseFDl1wVpyb/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 2,
+      "title": "قوة الجاشياكوتا",
+      "servers": [
+        {
+          "name": "Direct Core",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1Kq7wMoHO3uG5IyCprnPGiWSDFnmNOzUA/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 3,
+      "title": "عالم النفايات",
+      "servers": [
+        {
+          "name": "Direct Core",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1gmZV6nya-dOL9gCKPwzJaMP3xR83FRxI/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 4,
+      "title": "المواجهة الأولى",
+      "servers": [
+        {
+          "name": "Direct Core",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1riwtQCle52r0pevagbNcAva17Z4B_f3X/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 5,
+      "title": "طريق الانتقام",
+      "servers": [
+        {
+          "name": "Direct Core",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1v-jB1bPWxUiT-skt4TlQvYXvKBJFGsxc/preview"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "Jujutsu_Kaisen_Shimetsu_Kaiyuu_Zenpen",
+  "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+  "description": "قوس لعبة الإعدام (Shimetsu Kaiyuu) - الجزء الأول من أنمي جوجوتسو كايسن.",
+  "episodes": [
+    {
+      "epNum": 1,
+      "title": "الحلقة 1",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1qpfnS7qlLwkfrONCvSq5x2mPI72WrJBe/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 2,
+      "title": "الحلقة 2",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1fudrI06JiVD-0-7tQig9LcgN4r3JD0aY/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 3,
+      "title": "الحلقة 3",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1My0Ffp33K7YRaIupzuWjVf6DWVc9BogL/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 4,
+      "title": "الحلقة 4",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1YwMeve28PCG742up9ckJE7w98_pe9AQD/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 5,
+      "title": "الحلقة 5",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/13oNlUd4cPeCNu3Q8vEedzTkPBCmx8UP4/preview"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraa Slayer - المدخل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #8B7BFF;
+            --accent: #FF7BA9;
+            --bg: #0F0F25;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            position: relative;
+        }
+
+        /* 🚪 الستائر (التي ستنقسم) */
+        .curtain {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 50.5%; /* زيادة قليلة لتغطية الخط */
+            background: #15152d;
+            z-index: 100;
+            transition: transform 0.8s cubic-bezier(0.8, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: radial-gradient(circle at 50% 100%, #2a2a4a 0%, #15152d 70%);
+        }
+
+        .curtain.top {
+            top: 0;
+            border-bottom: 2px solid rgba(139, 123, 255, 0.3);
+            transform-origin: top;
+        }
+
+        .curtain.bottom {
+            bottom: 0;
+            border-top: 2px solid rgba(139, 123, 255, 0.3);
+            transform-origin: bottom;
+            align-items: flex-start; /* محاذاة المحتوى للأعلى */
+            background-image: radial-gradient(circle at 50% 0%, #2a2a4a 0%, #15152d 70%);
+        }
+
+        /* ✨ المحتوى داخل الستائر */
+        .content-wrapper {
+            position: absolute;
+            z-index: 101;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+            pointer-events: none; /* للسماح بالنقر على الزر */
+        }
+
+        /* اللوجو */
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 20px rgba(139, 123, 255, 0.5);
+            margin-bottom: 10px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .logo span { color: var(--accent); }
+
+        /* ⚔️ زر السيف */
+        .slash-btn {
+            pointer-events: all;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(139, 123, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        .slash-btn:hover {
+            background: rgba(139, 123, 255, 0.1);
+            box-shadow: 0 0 30px rgba(139, 123, 255, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .slash-btn i { margin-left: 10px; }
+
+        /* ⚡ خط القطع (مخفي في البداية) */
+        .slash-line {
+            position: absolute;
+            top: 50%;
+            left: -10%;
+            width: 120%;
+            height: 4px;
+            background: white;
+            box-shadow: 0 0 20px var(--primary), 0 0 40px var(--accent);
+            transform: translateY(-50%) rotate(-5deg) scaleX(0);
+            z-index: 200;
+            opacity: 0;
+        }
+
+        /* 🎬 الأنيميشن عند الضغط */
+        body.slashed .slash-line {
+            animation: slashAnim 0.4s ease-out forwards;
+        }
+
+        body.slashed .curtain.top {
+            transform: translateY(-100%) rotate(-2deg);
+        }
+
+        body.slashed .curtain.bottom {
+            transform: translateY(100%) rotate(-2deg);
+        }
+
+        body.slashed .content-wrapper {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        /* وميض الشاشة */
+        .flash-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.slashed .flash-overlay {
+            animation: flashAnim 0.5s ease-out;
+        }
+
+        /* Keyframes */
+        @keyframes slashAnim {
+            0% { transform: translateY(-50%) rotate(-5deg) scaleX(0); opacity: 1; }
+            50% { transform: translateY(-50%) rotate(-5deg) scaleX(1); opacity: 1; }
+            100% { transform: translateY(-50%) rotate(-5deg) scaleX(1); opacity: 0; }
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        /* خلفية الصفحة الرئيسية (تظهر خلف الستائر) */
+        .pre-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://wallpapers.com/images/hd/solo-leveling-sung-jin-woo-blue-glow-sz79889410310210.jpg') no-repeat center center/cover;
+            filter: blur(5px);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pre-bg"></div>
+
+    <div class="curtain top"></div>
+
+    <div class="curtain bottom"></div>
+
+    <div class="content-wrapper">
+        <div class="logo">Oraa <span>Slayer</span></div>
+        <p style="color:#aaa; margin-bottom: 20px;">بوابتك الأولى لعالم الأنمي</p>
+        
+        <button class="slash-btn" onclick="startExperience()">
+             إبدأ الرحلة <i class="fa-solid fa-khanda"></i>
+        </button>
+    </div>
+
+    <div class="slash-line"></div>
+    
+    <div class="flash-overlay"></div>
+
+    <script>
+        function startExperience() {
+            // 1. تشغيل الصوت (اختياري - مؤثر صوتي للسيف)
+            // const audio = new Audio('sword-slash.mp3');
+            // audio.play();
+
+            // 2. إضافة كلاس التفعيل للجسم
+            document.body.classList.add('slashed');
+
+            // 3. الانتقال للصفحة بعد انتهاء الحركة
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 800); // الانتظار 0.8 ثانية
+        }
+    </script>
+</body>
+</html>

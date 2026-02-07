@@ -1,0 +1,40 @@
+{
+  "id": "Sousou_no_Frieren_Season_2",
+  "title": "Sousou no Frieren 2nd Season",
+  "description": "الموسم الثاني من أنمي فريـرن: ما بعد نهاية الرحلة",
+  "episodes": [
+    {
+      "epNum": 1,
+      "title": "الحلقة الأولى",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1MwCTDWaev59Ei77FBMECSYFO-advYqGG/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 2,
+      "title": "الحلقة الثانية",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1OY39bdUqpEH9M8msrXjFpiRa9BEqZ7an/preview"
+        }
+      ]
+    },
+    {
+      "epNum": 3,
+      "title": "الحلقة الثالثة",
+      "servers": [
+        {
+          "name": "سيرفر Google Drive",
+          "quality": "1080p",
+          "url": "https://drive.google.com/file/d/1Bkhu4hYhnhpOChxmhvFDpFhCkzWYjyrJ/preview"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+#aegis-profile-bar {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: auto; /* لدفعه إلى أقصى اليمين أو اليسار حسب تصميمك */
+}
+
+.aegis-user-card {
+    display: flex;
+    align-items: center;
+    background: transparent; /* إزالة الخلفية لدمجه مع الهيدر */
+    border: none; /* إزالة الحدود لتناسق أفضل */
+    padding: 0;
+    gap: 8px;
+}
+
+.aegis-user-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%; /* جعلها دائرية لتناسب التصميم الاحترافي */
+    order: 2; /* وضع الصورة بعد الاسم */
+}
+
+.aegis-user-details {
+    text-align: right;
+    order: 1; /* وضع النص قبل الصورة */
+}

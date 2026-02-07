@@ -1,0 +1,84 @@
+{
+  "event_name": "بوابة الأساطير الملكية",
+  "items": [
+    {
+      "id": 1,
+      "type": "frame",
+      "file": "frame18.png",
+      "name": "إطار بايمون السينمائي",
+      "rarity": "legendary"
+    },
+    {
+      "id": 2,
+      "type": "frame",
+      "file": "frame16.png",
+      "name": "إطار النيون المتوهج",
+      "rarity": "rare"
+    },
+    {
+      "id": 3,
+      "type": "frame",
+      "file": "frame17.png",
+      "name": "إطار شلال الكريستال",
+      "rarity": "rare"
+    },
+    {
+      "id": 4,
+      "type": "banner",
+      "file": "banners6.jpg",
+      "name": "غلاف هجوم العمالقة المتحرك",
+      "rarity": "legendary"
+    },
+    {
+      "id": 5,
+      "type": "banner",
+      "file": "banners7.jpg",
+      "name": "غلاف الساموراي المظلم",
+      "rarity": "epic"
+    },
+    {
+      "id": 6,
+      "type": "banner",
+      "file": "banners15.jpg",
+      "name": "غلاف سماء النجوم",
+      "rarity": "legendary"
+    },
+    {
+      "id": 7,
+      "type": "banner",
+      "file": "banners19.jpg",
+      "name": "غلاف الطبيعة الهادئة",
+      "rarity": "legendary"
+    },
+    {
+      "id": 8,
+      "type": "avatar",
+      "file": "01.jpg",
+      "name": "بطاقة نيزوكو الخاصة",
+      "rarity": "epic"
+    },
+    {
+      "id": 9,
+      "type": "avatar",
+      "file": "03.jpg",
+      "name": "أفاتار غوجو ساتورو",
+      "rarity": "rare"
+    },
+    {
+      "id": 10,
+      "type": "coins",
+      "file": "coin_sp.png",
+      "amount": 500,
+      "name": "صرة ذهب (500)",
+      "rarity": "common"
+    },
+    {
+      "id": 11,
+      "type": "coins",
+      "file": "coin_sp.png",
+      "amount": 100,
+      "name": "عملات برونزية (100)",
+      "rarity": "common"
+    }
+  ]
+}

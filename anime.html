@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>OraaSlayer | Experience</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* 🌌 AEGIS ALPHA V65 - PRO EXPERIENCE & TRAILER ENGINE */
+    :root {
+      --bg: #050505;
+      --card: #111112;
+      --accent: #0a84ff;
+      --purple: #bf5af2;
+      --text: #ffffff;
+      --text-dim: #a1a1a6;
+      --warn-gradient: linear-gradient(90deg, #ff453a, #ff9f0a);
+      --safe-top: env(safe-area-inset-top);
+      --ease-apple: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+    
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Cairo', sans-serif; overflow-x: hidden; padding-bottom: 40px;
+    }
+
+    /* --- 1. Animations & Shimmers --- */
+    .fade-in { opacity: 0; animation: fadeInAnim 0.7s var(--ease-apple) forwards; }
+    @keyframes fadeInAnim { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    .shimmer {
+      background: linear-gradient(90deg, #161618 25%, #2c2c2e 50%, #161618 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* --- 2. Navigation --- */
+    .nav-float {
+      position: fixed; top: calc(15px + var(--safe-top)); left: 15px; right: 15px;
+      display: flex; justify-content: space-between; z-index: 1000;
+    }
+    .btn-glass {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(20px);
+      display: flex; align-items: center; justify-content: center;
+      color: white; border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s var(--ease-apple);
+    }
+    .btn-glass:active { transform: scale(0.85); }
+    .active-fav { color: #ff453a !important; filter: drop-shadow(0 0 8px #ff453a); }
+
+    /* --- 3. Hero Layout --- */
+    .hero { position: relative; height: 58vh; width: 100%; background: #000; overflow: hidden; }
+    .hero-img {
+      position: absolute; inset: 0; background-size: cover; background-position: center 20%;
+      filter: brightness(0.6); mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+    }
+    .hero-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 30px 20px; display: flex; align-items: flex-end; gap: 18px; z-index: 5;
+    }
+    .poster-main {
+      width: 125px; height: 180px; object-fit: cover; border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .meta-title { font-size: 1.5rem; font-weight: 900; margin: 0 0 10px; line-height: 1.2; }
+    
+    /* --- 4. Cards Architecture --- */
+    .content-wrap { padding: 0 18px; margin-top: -25px; position: relative; z-index: 10; }
+    .card {
+      background: var(--card); border-radius: 24px; padding: 20px;
+      margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.04);
+    }
+    .card-title {
+      font-size: 0.95rem; font-weight: 800; margin-bottom: 15px;
+      display: flex; align-items: center; gap: 10px; color: var(--accent);
+    }
+
+    /* --- 5. Trailer Enhancement --- */
+    .trailer-wrapper {
+        display: none; margin-top: 15px; padding: 2px;
+        background: var(--warn-gradient); border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(255, 69, 58, 0.15);
+    }
+    .trailer-inner {
+        background: var(--card); border-radius: 18px; padding: 15px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .trailer-btn {
+        width: 100%; padding: 12px; border-radius: 12px;
+        background: rgba(255, 69, 58, 0.1); border: none;
+        color: #ff453a; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px;
+        transition: 0.3s;
+    }
+    .trailer-btn:active { transform: scale(0.97); background: rgba(255, 69, 58, 0.2); }
+
+    /* YouTube Overlay */
+    #trailerOverlay {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.98);
+        z-index: 3000; display: none; align-items: center; justify-content: center;
+    }
+    .close-overlay { position: absolute; top: 30px; right: 25px; font-size: 2.5rem; color: white; cursor: pointer; }
+
+    /* Cast & Episodes */
+    .cast-box { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 5px; }
+    .cast-box::-webkit-scrollbar { display: none; }
+    .char-card { min-width: 70px; text-align: center; }
+    .char-img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.05); }
+    .char-name { font-size: 0.6rem; color: var(--text-dim); display: block; height: 2.4em; overflow: hidden; }
+
+    .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 10px; }
+    .ep-item {
+      aspect-ratio: 1; background: #1c1c1e; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #fff; transition: 0.2s;
+    }
+    .ep-item.watched { border: 1px solid var(--accent); color: var(--accent); }
+
+    /* Skeletons */
+    .skel-text { height: 12px; background: #1a1a1c; border-radius: 4px; margin-bottom: 8px; width: 100%; }
+    .skel-circle { width: 65px; height: 65px; border-radius: 50%; background: #1a1a1c; }
+
+  </style>
+</head>
+<body>
+
+  <div id="trailerOverlay">
+    <span class="close-overlay" onclick="closeTrailer()">&times;</span>
+    <div id="ytContainer" style="width:92%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; border: 1px solid rgba(255,255,255,0.1);"></div>
+  </div>
+
+  <div class="nav-float">
+    <div class="btn-glass" onclick="history.back()"><i class="fa-solid fa-arrow-right"></i></div>
+    <div id="favBtn" class="btn-glass"><i class="fa-regular fa-heart"></i></div>
+  </div>
+
+  <div class="hero">
+    <div id="heroBg" class="hero-img"></div>
+    <div class="hero-content">
+      <div id="skelPoster" class="poster-main shimmer"></div>
+      <img id="poster" class="poster-main fade-in" style="display:none;">
+      <div class="meta-wrap fade-in" style="flex:1;">
+        <div id="skelTitle" style="width:75%; height:25px; background:#1a1a1c; border-radius:6px; margin-bottom:10px;" class="shimmer"></div>
+        <h1 id="title" class="meta-title"></h1>
+        <div id="tags" class="cast-box" style="gap:5px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-masks-theater"></i> الطاقم والستوديو</div>
+      <div id="castContainer" class="cast-box">
+        <div class="char-card"><div class="skel-circle shimmer"></div></div>
+        <div class="char-card"><div class="skel-circle shimmer"></div></div>
+        <div class="char-card"><div class="skel-circle shimmer"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-feather"></i> القصة</div>
+      <div id="desc">
+        <div class="skel-text shimmer"></div>
+        <div class="skel-text shimmer"></div>
+        <div class="skel-text shimmer" style="width:60%;"></div>
+      </div>
+      
+      <div id="trailerFrame" class="trailer-wrapper">
+          <div class="trailer-inner">
+              <button class="trailer-btn" onclick="openTrailer()">
+                  <i class="fa-brands fa-youtube" style="font-size:1.2rem;"></i> مشاهدة العرض الدعائي للأنمي
+              </button>
+          </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <i class="fa-solid fa-clapperboard"></i> الحلقات
+        <span id="epCount" style="margin-right:auto; font-size:0.7rem; opacity:0.6;"></span>
+      </div>
+      <div id="epGrid" class="ep-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="fa-solid fa-comments"></i> النقاشات</div>
+      <div id="commList" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
+      <div style="display:flex; gap:8px; margin-top:15px; background:#1c1c1e; padding:8px; border-radius:15px; border:1px solid rgba(255,255,255,0.05);">
+        <input type="text" id="commInput" style="flex:1; background:transparent; border:none; color:white; padding:0 10px;" placeholder="شارك برأيك هنا...">
+        <button id="sendBtn" style="width:36px; height:36px; border-radius:50%; background:var(--accent); border:none; color:white;"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, arrayUnion, arrayRemove, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBDMFcCvthKNkHUrEbgYY1Uc80KTPpS01M",
+        authDomain: "oraa-slayer-anime.firebaseapp.com",
+        projectId: "oraa-slayer-anime",
+        storageBucket: "oraa-slayer-anime.firebasestorage.app",
+        messagingSenderId: "426607460785",
+        appId: "1:426607460785:web:c8d9844253c9111ad3bd90"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const getRawID = () => {
+      const p = new URLSearchParams(window.location.search).get('id');
+      try { return isNaN(atob(p)) ? p : atob(p); } catch(e) { return p; }
+    };
+
+    const animeId = getRawID();
+    let globalTrailerKey = null;
+
+    async function launchEngine() {
+      if(!animeId) return;
+      
+      const q = `query($id:Int){Media(id:$id){id title{userPreferred} description coverImage{extraLarge} bannerImage trailer{id site} episodes status genres studios(isMain:true){nodes{name}} characters(sort:ROLE,perPage:12){nodes{name{userPreferred} image{large}}}}}`;
+      
+      try {
+        const [apiRes, localRes] = await Promise.all([
+          fetch('https://graphql.anilist.co',{
+            method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({query:q,variables:{id:parseInt(animeId)}})
+          }).then(r => r.json()),
+          fetch(`./anime_data/${animeId}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        processData(apiRes.data.Media, localRes);
+      } catch(err) { console.error("AEGIS LOGIC ERROR:", err); }
+    }
+
+    function processData(m, loc) {
+      // Switch Visibility
+      document.getElementById('skelPoster').style.display = 'none';
+      document.getElementById('skelTitle').style.display = 'none';
+      document.getElementById('poster').style.display = 'block';
+
+      document.getElementById('title').innerText = m.title.userPreferred;
+      document.getElementById('poster').src = m.coverImage.extraLarge;
+      document.getElementById('heroBg').style.backgroundImage = `url(${m.bannerImage || m.coverImage.extraLarge})`;
+      document.getElementById('desc').innerHTML = m.description || "لا يتوفر وصف لهذا الأنمي حالياً.";
+      
+      // Trailer Integration
+      if(m.trailer && m.trailer.site === 'youtube') {
+          globalTrailerKey = m.trailer.id;
+          document.getElementById('trailerFrame').style.display = 'block';
+      }
+
+      document.getElementById('tags').innerHTML = m.genres.slice(0,3).map(g => `<span style="font-size:0.6rem; padding:4px 10px; background:rgba(255,255,255,0.07); border-radius:6px;">${g}</span>`).join('');
+
+      document.getElementById('castContainer').innerHTML = m.characters.nodes.map(c => `
+        <div class="char-card fade-in">
+          <img src="${c.image.large}" class="char-img" loading="lazy">
+          <span class="char-name">${c.name.userPreferred}</span>
+        </div>
+      `).join('');
+
+      const grid = document.getElementById('epGrid');
+      const watched = JSON.parse(localStorage.getItem(`watched_${m.id}`)) || [];
+      
+      if(loc && loc.episodes) {
+        document.getElementById('epCount').innerText = `${loc.episodes.length} حلقة`;
+        grid.innerHTML = loc.episodes.map(e => `
+          <div class="ep-item ${watched.includes(e.epNum)?'watched':''} fade-in" onclick="playEpisode('${btoa(encodeURIComponent(JSON.stringify({
+            animeId:m.id, title:m.title.userPreferred, epNum:e.epNum, servers:e.servers, poster:m.coverImage.extraLarge
+          })))}', ${e.epNum}, ${m.id})">${e.epNum}</div>
+        `).join('');
+      } else {
+        // Safe Developer Alert
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:18px; color:#ff9f0a; font-size:0.8rem; background:rgba(255,159,10,0.05); border:1px dashed #ff9f0a55; border-radius:15px;">تنبيه للمطور: الملف <b>${animeId}.json</b> غير موجود في مجلد البيانات.</div>`;
+      }
+    }
+
+    // Trailer Control
+    window.openTrailer = () => {
+        if(!globalTrailerKey) return;
+        document.getElementById('trailerOverlay').style.display = 'flex';
+        document.getElementById('ytContainer').innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${globalTrailerKey}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    };
+    window.closeTrailer = () => {
+        document.getElementById('trailerOverlay').style.display = 'none';
+        document.getElementById('ytContainer').innerHTML = '';
+    };
+
+    window.playEpisode = (data, num, id) => {
+      let watched = JSON.parse(localStorage.getItem(`watched_${id}`)) || [];
+      if(!watched.includes(num)) {
+          watched.push(num);
+          localStorage.setItem(`watched_${id}`, JSON.stringify(watched));
+      }
+      localStorage.setItem('_play_data', data);
+      window.location.href = 'servers.html';
+    };
+
+    // Firebase Integration
+    onAuthStateChanged(auth, user => {
+      if(user) {
+        initComments();
+        initFav(user);
+      }
+    });
+
+    async function initFav(user) {
+      const btn = document.getElementById('favBtn');
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      
+      let isFav = snap.exists() && (snap.data().favorites || []).some(f => String(f.id) === String(animeId));
+      if(isFav) btn.classList.add('active-fav');
+
+      btn.onclick = async () => {
+          const dat = { id: String(animeId), title: document.getElementById('title').innerText, cover: document.getElementById('poster').src };
+          isFav = !isFav;
+          await updateDoc(ref, { favorites: isFav ? arrayUnion(dat) : arrayRemove(dat) });
+          btn.classList.toggle('active-fav', isFav);
+          btn.querySelector('i').className = isFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      };
+    }
+
+    function initComments() {
+      const q = query(collection(db,"comments",String(animeId),"userComments"), orderBy("timestamp","asc"), limit(30));
+      onSnapshot(q, s => {
+        const list = document.getElementById('commList');
+        list.innerHTML = '';
+        s.forEach(d => {
+          const v = d.data();
+          list.innerHTML += `<div style="padding:10px; background:#1c1c1e; border-radius:12px; font-size:0.85rem; border-left:3px solid var(--purple);">
+            <b style="color:var(--purple); font-size:0.7rem; display:block;">${v.userName}</b> ${v.text}
+          </div>`;
+        });
+        list.scrollTop = list.scrollHeight;
+      });
+    }
+
+    document.getElementById('sendBtn').onclick = async () => {
+      const t = document.getElementById('commInput').value.trim();
+      if(!t || !auth.currentUser) return;
+      document.getElementById('commInput').value = '';
+      await addDoc(collection(db,"comments",String(animeId),"userComments"), {
+        text:t, userId:auth.currentUser.uid, userName:auth.currentUser.displayName||"User", timestamp:serverTimestamp()
+      });
+    };
+
+    launchEngine();
+  </script>
+</body>
+</html>

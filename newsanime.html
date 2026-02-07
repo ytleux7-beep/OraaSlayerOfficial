@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F0F25">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>Oraa Feed | الجديد V9 Ultimate</title>
+    <meta name="description" content="منصة Oraa Slayer المحدثة">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/jpg" href="logo.jpg">
+
+    <style>
+        /* ======================== */
+        /* 🎨 متغيرات الألوان V9 Ultimate */
+        /* ======================== */
+        :root {
+            --primary-color: #8B7BFF;
+            --secondary-color: #FF7BA9;
+            --accent-color: #5FD8FF;
+            --bg-dark: #050508;
+            --bg-card: rgba(26, 26, 60, 0.7);
+            --text-light: #F8F8FF;
+            --glass-bg: rgba(255,255,255,0.08);
+            --glass-border: rgba(255,255,255,0.12);
+            --blur-intensity: blur(20px);
+            --header-height: 4rem;
+            --footer-height: 5.5rem;
+            --safe-area-top: env(safe-area-inset-top);
+            --safe-area-bottom: env(safe-area-inset-bottom);
+            --gold: #FFD700;
+            
+            /* ألوان الرتب */
+            --role-admin: #FF4B4B;     /* أحمر */
+            --role-manager: #8B7BFF;   /* أزرق */
+            --role-vip: #FFD700;        /* برتقالي */
+            --role-user: #00D4AA;       /* أخضر */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        
+        html { font-size: 16px; scroll-behavior: smooth; }
+        
+        body {
+            background: var(--bg-dark);
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-light);
+            direction: rtl;
+            padding-top: var(--safe-area-top);
+            padding-bottom: 140px; 
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية متحركة */
+        .anime-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000000 100%);
+        }
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(var(--primary-color) 1px, transparent 1px),
+                radial-gradient(var(--secondary-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.1;
+            animation: moveBg 60s linear infinite;
+            z-index: -1;
+        }
+        @keyframes moveBg {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-1000px); }
+        }
+
+        /* الهيدر */
+        .main-header {
+            position: sticky; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: var(--blur-intensity);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0 1.2rem;
+            height: calc(var(--header-height) + var(--safe-area-top));
+            padding-top: var(--safe-area-top);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 0.5rem;
+            filter: drop-shadow(0 0 10px rgba(139,123,255,0.3));
+        }
+
+        .user-info {
+            position: relative; display: flex; align-items: center; gap: 0.8rem;
+            padding: 0.4rem 0.8rem; border-radius: 12px;
+            background: var(--glass-bg); cursor: pointer; min-width: 60px;
+        }
+        .user-info:active { background: rgba(255,255,255,0.15); }
+
+        .avatar-container { position: relative; width: 40px; height: 40px; border-radius: 50%; }
+        .avatar-container img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 2px solid transparent; display: block;
+        }
+
+        /* إصلاح شارة التوثيق في الهيدر */
+        .header-badge {
+            position: absolute; bottom: -2px; right: -2px;
+            width: 18px; height: 18px; z-index: 10;
+            object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .user-details { flex: 1; min-width: 0; }
+        .user-name { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-status { font-size: 0.75rem; opacity: 0.8; display: flex; align-items: center; gap: 5px; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5555; }
+        .status-dot.online { background: #00ff00; box-shadow: 0 0 10px #00ff00; }
+
+        .user-menu {
+            display: none; position: absolute; top: calc(100% + 10px); left: 0;
+            background: rgba(30, 30, 50, 0.98); backdrop-filter: blur(20px);
+            border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            min-width: 14rem; border: 1px solid var(--glass-border); z-index: 1100;
+        }
+        .user-menu.show { display: block; }
+        .user-menu a {
+            display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+            color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem; transition: 0.2s;
+        }
+        .user-menu a:hover { background: rgba(255,255,255,0.05); }
+        .user-menu a:last-child { border-bottom: none; }
+
+        /* شريط الأخبار */
+        .marquee-container {
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            padding: 8px 0; overflow: hidden; white-space: nowrap;
+            position: relative; z-index: 999;
+        }
+        .marquee-text {
+            display: inline-block; font-size: 0.85rem; font-weight: 800; color: white;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* ناشر المحتوى */
+        #adminPublisher {
+            padding: 1.5rem; margin: 15px; border-radius: 24px;
+            background: var(--bg-card); border: 1px solid var(--glass-border);
+            display: none; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .publish-area { display: flex; gap: 15px; }
+        .admin-pfp { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color); }
+        .input-wrap { flex: 1; }
+        .post-input {
+            width: 100%; background: rgba(0,0,0,0.2); border: none; color: white;
+            font-size: 1.1rem; outline: none; resize: none; min-height: 70px;
+            padding: 10px; border-radius: 15px; font-family: 'Cairo';
+        }
+        #imagePreviewContainer { position: relative; margin: 10px 0; display: none; border-radius: 15px; overflow: hidden; }
+        #imagePreview { width: 100%; max-height: 350px; object-fit: cover; display: block; }
+        .remove-img { position: absolute; top: 10px; right: 10px; background: rgba(255, 50, 50, 0.9); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; z-index: 10; }
+        .publish-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .media-btn { color: var(--accent-color); font-size: 1.2rem; padding: 5px; cursor: pointer; transition: 0.2s; }
+        .btn-post {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white; border: none; padding: 8px 25px; border-radius: 20px;
+            font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(139, 123, 255, 0.4);
+        }
+
+        /* المنشورات */
+        .feed-container { max-width: 650px; margin: 0 auto; padding: 0 15px; }
+        
+        .post-card {
+            padding: 20px; margin: 15px 0; border-radius: 24px;
+            background: var(--bg-card); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px); position: relative; animation: fadeInUp 0.4s ease-out;
+            transition: transform 0.2s;
+        }
+        
+        /* تمييز منشورات الأدمن */
+        .post-card.admin-post {
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        .post-card.admin-post::before {
+            content: 'TOP POST';
+            position: absolute; top: -10px; left: 20px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            color: #000; font-size: 0.6rem; font-weight: 800; padding: 2px 8px;
+            border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; position: relative; }
+        
+        /* حاوية الأفاتر في المنشور مع الإطار */
+        .user-avatar-wrap { 
+            position: relative; width: 45px; height: 45px; flex-shrink: 0; cursor: pointer;
+            border-radius: 50%;
+        }
+        .user-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-color); }
+        
+        /* طبقة الإطار في المنشور */
+        .post-frame-layer {
+            position: absolute; inset: -6px;
+            background-size: contain; background-repeat: no-repeat; background-position: center;
+            pointer-events: none; z-index: 5;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,0.2));
+        }
+
+        .post-header-info { flex: 1; cursor: pointer; }
+        .u-name { font-weight: 800; font-size: 1.1rem; color: var(--text-light); display: flex; align-items: center; gap: 5px; }
+        .u-name img.post-vrf { width: 18px; height: 18px; object-fit: contain; vertical-align: middle; }
+        
+        .u-role { font-size: 0.75rem; color: #888; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 6px; }
+        
+        .post-time { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-right: auto; }
+        
+        .post-content { font-size: 1.05rem; line-height: 1.6; margin-bottom: 15px; white-space: pre-wrap; color: #eee; }
+        .post-content a { color: var(--accent-color); text-decoration: none; font-weight: bold; }
+        .post-img { width: 100%; border-radius: 16px; margin-bottom: 15px; max-height: 500px; object-fit: cover; border: 1px solid var(--glass-border); display: block; }
+        
+        .post-actions { display: flex; justify-content: space-between; color: rgba(255,255,255,0.6); margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--glass-border); }
+        .action-btn { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.6); font-size: 0.9rem; background: none; border: none; cursor: pointer; padding: 8px 12px; border-radius: 20px; transition: 0.2s; }
+        .action-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.1); }
+        .action-btn.liked { color: var(--secondary-color); text-shadow: 0 0 10px rgba(255, 123, 169, 0.4); }
+        
+        .delete-btn {
+            position: absolute; top: 15px; left: 15px; background: rgba(255, 75, 75, 0.9); color: white; border: none;
+            width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 10;
+        }
+        .post-card:hover .delete-btn { display: flex; }
+
+        /* ============================ */
+        /* 🛠 Profile Modal (V2 View Only) */
+        /* ============================ */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); z-index: 3000; display: none;
+            justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        /* تنسيقات البطاقة داخل المودال */
+        .modal-profile-card {
+            width: 92%; max-width: 420px; background: linear-gradient(160deg, #1a1a2e, #0F0F25);
+            border: 1px solid var(--glass-border); border-radius: 30px; overflow: hidden;
+            transform: scale(0.8); transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; max-height: 90vh;
+        }
+        .modal-overlay.active .modal-profile-card { transform: scale(1); }
+
+        /* Banner in Profile Modal */
+        .p-banner {
+            height: 180px; background-size: cover; background-position: center; position: relative;
+        }
+        
+        .p-av-wrap-3d {
+            position: absolute; bottom: -45px; right: 25px; width: 110px; height: 110px; z-index: 5;
+            background: transparent; border-radius: 50%;
+        }
+
+        /* Frame Layer in Modal */
+        .frame-layer {
+            position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px;
+            background-size: contain; background-position: center; background-repeat: no-repeat;
+            z-index: 6; pointer-events: none; 
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+        
+        .p-avatar {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            border: 3px solid #1a1a2e; background: #1a1a2e; position: relative; z-index: 1;
+        }
+
+        /* حدود الرتب داخل المودال */
+        .modal-profile-card.role-admin {
+            border: 2px solid var(--role-admin);
+            box-shadow: 0 0 30px rgba(255, 75, 75, 0.4);
+        }
+        .modal-profile-card.role-manager {
+            border: 2px solid var(--role-manager);
+            box-shadow: 0 0 30px rgba(139, 123, 255, 0.4);
+        }
+        .modal-profile-card.role-vip {
+            border: 2px solid var(--role-vip);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+        .modal-profile-card.role-user {
+            border: 2px solid var(--role-user);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+        }
+
+        .p-info { padding: 60px 20px 20px; text-align: center; overflow-y: auto; }
+        
+        .view-mode h2 { font-weight: 900; margin-bottom: 5px; color: var(--text-light); font-size: 1.4rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .p-vrf-badge { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; }
+        .view-mode .bio { color: #bbb; margin-bottom: 15px; font-size: 0.9rem; line-height: 1.6; min-height: 20px; }
+        
+        .p-stats { display:flex; justify-content:space-around; margin-top:20px; padding-top:15px; border-top:1px solid var(--glass-border); }
+
+        /* أزرار التفاعل */
+        .action-buttons-area { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .btn-msg {
+            background: linear-gradient(135deg, #00D4AA, #00B894);
+            color: white; border: none; padding: 10px 20px; border-radius: 25px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        }
+        .btn-edit-profile {
+            background: linear-gradient(135deg, var(--primary-color), #6C63FF);
+            color: white; border: none; padding: 10px 20px; border-radius: 25px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 15px rgba(139, 123, 255, 0.3);
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-5deg); }
+            50% { transform: translateX(6px) rotate(5deg); } 75% { transform: translateX(-6px) rotate(-5deg); }
+            100% { transform: translateX(0); }
+        }
+        .shake-anim { animation: shake 0.4s ease-in-out; }
+
+        /* ============================ */
+        /* 🗨️ Comments & Pinned Logic */
+        /* ============================ */
+        .comments-sheet {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 80vh;
+            background: linear-gradient(to top, #1a1a2e, #0F0F25); border-radius: 30px 30px 0 0;
+            z-index: 3100; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex; flex-direction: column; border: 1px solid var(--glass-border);
+        }
+        .comments-sheet.open { transform: translateY(0); }
+        .c-header { padding: 15px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+        .c-body { flex: 1; overflow-y: auto; padding: 15px; }
+        
+        .comment-item { display: flex; gap: 10px; margin-bottom: 15px; position: relative; }
+        
+        /* تصميم التعليق المثبت */
+        .comment-item.pinned {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px; padding: 10px;
+        }
+        .pinned-badge {
+            position: absolute; top: -8px; right: 10px;
+            background: var(--gold); color: #000; font-size: 0.7rem; font-weight: bold;
+            padding: 2px 6px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex; align-items: center; gap: 3px;
+        }
+
+        .c-avatar { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-color); }
+        .c-content { flex: 1; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 15px; border: 1px solid var(--glass-border); position: relative; }
+        .c-name { font-size: 0.8rem; font-weight: 800; color: var(--accent-color); margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+        .c-text { font-size: 0.95rem; line-height: 1.4; color: #eee; }
+        
+        /* زر التثبيت للأدمن */
+        .pin-btn {
+            position: absolute; top: 5px; left: 5px;
+            background: rgba(255,255,255,0.1); border: none; color: #aaa;
+            width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+            display: none; align-items: center; justify-content: center; font-size: 0.7rem;
+        }
+        .pin-btn.active { color: var(--gold); background: rgba(255, 215, 0, 0.2); }
+
+        .c-input-area { padding: 15px; border-top: 1px solid var(--glass-border); display: flex; gap: 10px; align-items: flex-end; background: rgba(11, 11, 25, 0.95); }
+        .c-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 20px; padding: 10px 15px; color: white; font-size: 0.95rem; max-height: 100px; resize: none; outline: none; }
+        .sticker-trigger { color: var(--accent-color); font-size: 1.2rem; padding: 5px; cursor: pointer; }
+        .send-btn { background: var(--primary-color); color: white; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        /* Sticker Picker */
+        .comment-sticker-picker { height: 0; overflow: hidden; transition: 0.3s; background: rgba(0,0,0,0.5); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 10px; }
+        .comment-sticker-picker.open { height: 150px; padding: 10px; overflow-y: auto; }
+        .c-stk-btn { width: 50px; height: 50px; cursor: pointer; border-radius: 8px; background: transparent; border: none; padding: 0; }
+        .c-stk-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* الفوتر */
+        footer {
+            position: fixed; bottom: 0; left: 0; right: 0; width: 100%;
+            height: calc(var(--footer-height) + var(--safe-area-bottom));
+            background: rgba(15, 15, 35, 0.95); backdrop-filter: var(--blur-intensity);
+            border-top: 1px solid var(--glass-border); display: flex; justify-content: space-around; align-items: center;
+            padding-bottom: var(--safe-area-bottom); z-index: 1000; box-shadow: 0 -5px 30px rgba(0,0,0,0.5);
+        }
+        .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #aaa; text-decoration: none; cursor: pointer; transition: 0.3s; }
+        .nav-item.active { color: var(--primary-color); transform: translateY(-4px); }
+        .nav-icon { font-size: 1.4rem; margin-bottom: 2px; }
+        .nav-label { font-size: 0.75rem; font-weight: 700; }
+
+        /* Alpha Overlay */
+        .alpha-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        .alpha-modal { background: #1a1a35; border: 2px solid #ff3b3b; border-radius: 20px; padding: 25px; width: 85%; max-width: 350px; text-align: center; box-shadow: 0 0 30px rgba(255, 59, 59, 0.4); }
+    </style>
+</head>
+<body>
+
+<!-- خلفية الأنمي -->
+<div class="anime-bg"></div>
+<div class="particles"></div>
+
+<audio id="clickAudio" src="/click_sound/sx1.mp3" preload="auto"></audio>
+
+<div class="alpha-overlay" id="alphaOverlay">
+    <div class="alpha-modal">
+        <i class="fa-solid fa-triangle-exclamation" style="font-size:3rem; color:#ff3b3b; margin-bottom:15px;"></i>
+        <h2 style="color:white; margin-bottom:10px;">تنبيه هام</h2>
+        <p style="color:#ddd; font-size:0.9rem; margin-bottom:20px;">⚠️ Oraa Feed  Ultimate ⚠️</p>
+        <button onclick="closeAlpha()" style="background:#ff3b3b; color:white; border:none; padding:10px 25px; border-radius:10px; font-weight:800; cursor:pointer;">دخول</button>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="main-header" id="mainHeader">
+    <div class="logo">
+        <i class="fa-solid fa-bolt"></i> Oraa Feed
+    </div>
+
+    <div class="user-info" id="userInfo">
+        <div class="avatar-container">
+            <img id="headerAvatar" src="https://i.ibb.co/YRShYmn/avatar.png" alt="User">
+            <img id="headerBadge" class="header-badge" src="" alt="Badge">
+        </div>
+        <div class="user-details">
+            <div class="user-name" id="userName">زائر</div>
+            <div class="user-status">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">غير مسجل</span>
+            </div>
+        </div>
+
+        <div class="user-menu" id="userMenu">
+            <div id="guestMenu">
+                <a href="login.html"><i class="fa-solid fa-sign-in-alt"></i> تسجيل الدخول</a>
+                <a href="register.html"><i class="fa-solid fa-user-plus"></i> إنشاء حساب</a>
+            </div>
+            <div id="userLoggedInMenu" style="display:none;">
+                <a href="#" onclick="newsApp.openProfileModal(newsApp.user ? newsApp.user.uid : null)"><i class="fa-solid fa-user-pen"></i> ملفي الشخصي</a>
+                <a href="#" id="logoutBtn"><i class="fa-solid fa-power-off"></i> خروج</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="marquee-container">
+    <div class="marquee-text">
+        🔥 Oraa Feed V9 Ultimate • تثبيت التعليقات متاح للأدمن • منشورات الأدمن مميزة 🔥
+    </div>
+</div>
+
+<div class="feed-container">
+    <!-- Admin Publisher -->
+    <div id="adminPublisher">
+        <div class="publish-area">
+            <img id="adminPfp" class="admin-pfp" src="" alt="Admin">
+            <div class="input-wrap">
+                <textarea id="postText" class="post-input" placeholder="شارك شيئاً جديداً..."></textarea>
+                <div id="imagePreviewContainer">
+                    <button class="remove-img" onclick="newsApp.removeImg()">×</button>
+                    <img id="imagePreview" src="">
+                </div>
+                <div class="publish-footer">
+                    <div class="media-btn" onclick="document.getElementById('fileInput').click()">
+                        <i class="fa-regular fa-image"></i>
+                    </div>
+                    <input type="file" id="fileInput" hidden accept="image/*" onchange="newsApp.handleFile(this)">
+                    <button class="btn-post" onclick="newsApp.publish()">نشر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feed Area -->
+    <div id="feedArea">
+        <div style="padding: 20px;">
+            <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; animation: pulse 1.5s infinite;">
+                <div style="height:150px; width:100%; background: rgba(255,255,255,0.2); border-radius:15px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Modal (View Only - Edit moved to profile.html) -->
+<div id="profileModal" class="modal-overlay" onclick="if(event.target===this) newsApp.closeProfileModal()">
+    <div class="modal-profile-card" id="pCard">
+        <!-- Banner -->
+        <div id="pBanner" class="p-banner" style="background-image: url('https://picsum.photos/seed/anime/400/200');">
+            <div class="p-av-wrap-3d">
+                <div class="frame-layer" id="pFrameLayer"></div>
+                <img id="pAvatar" class="p-avatar" src="">
+            </div>
+        </div>
+
+        <div class="p-info">
+            <div class="view-mode">
+                <h2 id="pNameDisplay">User Name <img id="pVerifyBadge" class="p-vrf-badge" style="display:none;"></h2>
+                <p id="pBioDisplay" class="bio">...</p>
+                
+                <div class="p-stats">
+                    <div><div id="pPosts" style="font-weight:bold; font-size:1.1rem;">0</div><div style="font-size:0.7rem; color:#888">منشورات</div></div>
+                    <div><div id="pFollowers" style="font-weight:bold; font-size:1.1rem;">0</div><div style="font-size:0.7rem; color:#888">متابعين</div></div>
+                </div>
+
+                <!-- أزرار الإجراءات -->
+                <div class="action-buttons-area">
+                    <!-- زر الذهاب لصفحة التعديل (يظهر فقط لصاحب الحساب) -->
+                    <a id="btnEditProfile" class="btn-edit-profile" style="display:none;" href="profile.html">
+                        <i class="fa-solid fa-pen"></i> تعديل البيانات
+                    </a>
+                    
+                    <!-- زر المراسلة (يظهر للآخرين) -->
+                    <button id="btnMessage" class="btn-msg" style="display:none;" onclick="newsApp.handleMessage(this)">
+                        <i class="fa-solid fa-paper-plane"></i> مراسلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Comments Modal -->
+<div id="commentsModal" class="comments-sheet">
+    <div class="c-header">
+        <h3>التعليقات</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="newsApp.closeComments()"></i>
+    </div>
+    <div class="comment-sticker-picker" id="commentStickerPicker"></div>
+    <div class="c-body" id="commentsList"></div>
+    <div class="c-input-area">
+        <div class="sticker-trigger" onclick="newsApp.toggleStickerPicker()">
+            <i class="fa-regular fa-face-smile"></i>
+        </div>
+        <textarea id="commentInput" class="c-input" placeholder="أضف تعليقاً..." rows="1"></textarea>
+        <button class="send-btn" onclick="newsApp.sendComment()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <a href="index.html" class="nav-item"><div class="nav-icon"><i class="fa-solid fa-house"></i></div><span class="nav-label">الرئيسية</span></a>
+    <a href="new.html" class="nav-item active"><div class="nav-icon"><i class="fa-brands fa-twitter"></i></div><span class="nav-label">الجديد</span></a>
+    <a href="favorites.html" class="nav-item"><div class="nav-icon"><i class="fa-solid fa-heart"></i></div><span class="nav-label">المفضلة</span></a>
+    <a href="chat.html" class="nav-item"><div class="nav-icon"><i class="fa-solid fa-comment-dots"></i></div><span class="nav-label">دردشة</span></a>
+    <!-- زر حسابي يوجه لصفحة البروفايل وليس مودال -->
+    <a href="profile.html" class="nav-item"><div class="nav-icon"><i class="fa-solid fa-user"></i></div><span class="nav-label">حسابي</span></a>
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+        getFirestore, collection, addDoc, query, orderBy, onSnapshot, 
+        doc, getDoc, updateDoc, arrayUnion, arrayRemove, deleteDoc, serverTimestamp, increment 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDMFcCvthKNkHUrEbgYY1Uc80KTPpS01M",
+      authDomain: "oraa-slayer-anime.firebaseapp.com",
+      projectId: "oraa-slayer-anime",
+      storageBucket: "oraa-slayer-anime.firebasesapp.app",
+      messagingSenderId: "426607460785",
+      appId: "1:426607460785:web:c8d9844253c9111ad3bd90",
+      measurementId: "G-VNHP64HXD5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    class OraaApp {
+        constructor() {
+            this.user = null;
+            this.imgData = null;
+            this.currentPostId = null;
+            this.currentViewUid = null;
+            this.init();
+        }
+
+        async init() {
+            onAuthStateChanged(auth, async (u) => {
+                if (u) {
+                    const snap = await getDoc(doc(db, "users", u.uid));
+                    if (snap.exists()) {
+                        this.user = { uid: u.uid, ...snap.data() };
+                        this.updateHeaderUI();
+                        this.checkAdmin();
+                        this.loadFeed();
+                    }
+                } else {
+                    this.updateHeaderUI();
+                }
+            });
+        }
+
+        updateHeaderUI() {
+            const isGuest = !this.user;
+            document.getElementById('userName').textContent = this.user ? this.user.name : "زائر";
+            document.getElementById('statusText').textContent = this.user ? "متصل" : "غير مسجل";
+            document.getElementById('statusDot').classList.toggle('online', !!this.user);
+            document.getElementById('guestMenu').style.display = isGuest ? 'block' : 'none';
+            document.getElementById('userLoggedInMenu').style.display = isGuest ? 'none' : 'block';
+
+            const badge = document.getElementById('headerBadge');
+            if (this.user) {
+                const avatar = document.getElementById('headerAvatar');
+                avatar.src = this.user.avatar.startsWith('http') ? this.user.avatar : `anime_img/${this.user.avatar}`;
+                
+                // إصلاح منطق التوثيق
+                if (this.user.role === 'Admin Root') {
+                    badge.src = `vrf/vrf.png`; badge.style.display = 'block';
+                } else if (this.user.verifyIcon) {
+                    badge.src = `vrf/${this.user.verifyIcon}`; badge.style.display = 'block';
+                } else if (this.user.isVerified) {
+                    badge.src = `vrf/verified_user.png`; badge.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            } else {
+                document.getElementById('headerAvatar').src = "https://i.ibb.co/YRShYmn/avatar.png";
+                badge.style.display = 'none';
+            }
+        }
+
+        checkAdmin() {
+            const allowed = ['Admin Root', 'managers', 'admin', 'developer'];
+            const pubDiv = document.getElementById('adminPublisher');
+            if (allowed.includes(this.user?.role)) {
+                pubDiv.style.display = 'block';
+                document.getElementById('adminPfp').src = `anime_img/${this.user.avatar}`;
+            }
+        }
+
+        // ==========================
+        // Profile Modal (View Only Logic)
+        // ==========================
+        async openProfileModal(uid) {
+            if(!uid) return;
+            this.currentViewUid = uid;
+            const modal = document.getElementById('profileModal');
+            modal.classList.add('active');
+
+            let userData;
+            if (this.user && this.user.uid === uid) {
+                userData = this.user;
+            } else {
+                const snap = await getDoc(doc(db, "users", uid));
+                if(snap.exists()) userData = snap.data();
+                else userData = { name: 'Unknown', avatar: '01.jpg', bio: '', role: 'user' };
+            }
+
+            // Update Banner
+            const bannerImg = userData.banner ? `banner_data/${userData.banner}` : 'https://picsum.photos/seed/anime/400/200';
+            document.getElementById('pBanner').style.backgroundImage = `url('${bannerImg}')`;
+
+            // Update Avatar
+            const av = userData.avatar.startsWith('http') ? userData.avatar : `anime_img/${userData.avatar}`;
+            document.getElementById('pAvatar').src = av;
+
+            // Update Frame (Fixed CSS Logic)
+            const frameLayer = document.getElementById('pFrameLayer');
+            if(userData.currentFrame) {
+                frameLayer.style.backgroundImage = `url('frame_data/${userData.currentFrame}')`;
+                frameLayer.style.display = 'block';
+            } else {
+                frameLayer.style.backgroundImage = 'none';
+                frameLayer.style.display = 'none';
+            }
+
+            // تحديث حدود الكارت حسب الرتبة (تمييز الأدمن)
+            const mainCard = document.getElementById('pCard');
+            mainCard.classList.remove('role-admin', 'role-manager', 'role-vip', 'role-user');
+            
+            if (userData.role === 'Admin Root') {
+                mainCard.classList.add('role-admin');
+            } else if (['Admin', 'Manager', 'Moderator', 'managers'].includes(userData.role)) {
+                mainCard.classList.add('role-manager');
+            } else if (userData.isVerified || userData.role === 'VIP') {
+                mainCard.classList.add('role-vip');
+            } else {
+                mainCard.classList.add('role-user');
+            }
+
+            // Update Badge inside Modal
+            const modalBadge = document.getElementById('pVerifyBadge');
+            if(userData.role === 'Admin Root') { 
+                modalBadge.src = 'vrf/admin_verify.png'; modalBadge.style.display = 'inline-block'; 
+            } else if(userData.verifyIcon) { 
+                modalBadge.src = `vrf/${userData.verifyIcon}`; modalBadge.style.display = 'inline-block'; 
+            } else if(userData.isVerified) { 
+                modalBadge.src = 'vrf/verified_user.png'; modalBadge.style.display = 'inline-block'; 
+            } else { 
+                modalBadge.style.display = 'none'; 
+            }
+
+            // Update Text
+            document.getElementById('pNameDisplay').innerHTML = userData.name;
+            document.getElementById('pBioDisplay').innerText = userData.bio || 'لا يوجد بايو';
+
+            // Button Logic (Edit vs Message)
+            const isMe = this.user && this.user.uid === uid;
+            const btnMsg = document.getElementById('btnMessage');
+            const btnEdit = document.getElementById('btnEditProfile');
+
+            if(isMe) {
+                btnMsg.style.display = 'none';
+                btnEdit.style.display = 'flex';
+            } else {
+                btnMsg.style.display = 'flex';
+                btnEdit.style.display = 'none';
+            }
+        }
+
+        closeProfileModal() { document.getElementById('profileModal').classList.remove('active'); }
+
+        handleMessage(btn) {
+            btn.classList.add('shake-anim');
+            this.playClickSound();
+            setTimeout(() => {
+                btn.classList.remove('shake-anim');
+                window.location.href = `prv_chat.html?uid=${this.currentViewUid}`;
+            }, 400);
+        }
+
+        // ==========================
+        // Feed Logic
+        // ==========================
+        loadFeed() {
+            const q = query(collection(db, "news_feed"), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snap) => {
+                const box = document.getElementById('feedArea');
+                if (snap.empty) { box.innerHTML = '<div style="text-align:center; padding:40px; color:#888">لا توجد منشورات</div>'; return; }
+                let html = '';
+                
+                snap.forEach(docSnap => {
+                    const p = docSnap.data();
+                    const pid = docSnap.id;
+                    const isLiked = p.likes && p.likes.includes(this.user.uid);
+                    const commCount = p.comments ? p.comments.length : 0;
+                    const time = this.getTime(p.createdAt?.toDate());
+                    const canDelete = ['Admin Root', 'admin'].includes(this.user?.role) || p.creatorId === this.user.uid;
+                    const isAdminPost = p.author.role === 'Admin Root';
+
+                    const viewProfileFunc = `newsApp.openProfileModal('${p.creatorId}')`;
+
+                    // Frame in Feed Post
+                    let frameHtml = '';
+                    if(p.author.currentFrame) {
+                        frameHtml = `<div class="post-frame-layer" style="background-image: url('frame_data/${p.author.currentFrame}')"></div>`;
+                    }
+
+                    // Badge in Feed Post
+                    let badgeHtml = '';
+                    if(p.author.role === 'Admin Root') badgeHtml = `<img src="vrf/vrf.png" class="post-vrf">`;
+                    else if(p.author.verifyIcon) badgeHtml = `<img src="vrf/${p.author.verifyIcon}" class="post-vrf">`;
+
+                    html += `
+                    <div class="post-card ${isAdminPost ? 'admin-post' : ''}" id="post-${pid}">
+                        ${canDelete ? `<button class="delete-btn" onclick="newsApp.deletePost('${pid}')"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        <div class="post-header">
+                            <div class="user-avatar-wrap" onclick="${viewProfileFunc}">
+                                <img src="anime_img/${p.author.avatar}" class="user-avatar" onerror="this.src='https://picsum.photos/seed/error/50'">
+                                ${frameHtml}
+                            </div>
+                            <div class="user-info" onclick="${viewProfileFunc}">
+                                <div class="u-name">${p.author.name} ${badgeHtml}</div>
+                                <div class="u-role">${p.author.role}</div>
+                            </div>
+                            <span class="post-time">${time}</span>
+                        </div>
+                        ${p.text ? `<div class="post-content">${this.linkify(p.text)}</div>` : ''}
+                        ${p.image ? `<img src="${p.image}" class="post-img" loading="lazy">` : ''}
+                        <div class="post-actions">
+                            <button class="action-btn ${isLiked?'liked':''}" onclick="newsApp.like('${pid}')">
+                                <i class="${isLiked?'fa-solid':'fa-regular'} fa-heart"></i> ${p.likes ? p.likes.length : 0}
+                            </button>
+                            <button class="action-btn" onclick="newsApp.openComments('${pid}')">
+                                <i class="fa-regular fa-comment"></i> ${commCount}
+                            </button>
+                            <button class="action-btn" onclick="newsApp.share('${pid}')">
+                                <i class="fa-solid fa-share-nodes"></i> ${p.shares || 0}
+                            </button>
+                        </div>
+                    </div>`;
+                });
+                box.innerHTML = html;
+            });
+        }
+
+        // ==========================
+        // Comments & Pinned Logic
+        // ==========================
+        openComments(pid) {
+            this.playClickSound();
+            this.currentPostId = pid;
+            const modal = document.getElementById('commentsModal');
+            const list = document.getElementById('commentsList');
+            modal.classList.add('open');
+            list.innerHTML = '<div style="text-align:center; padding:20px; color:#888">تحميل...</div>';
+            this.loadStickerPicker();
+
+            getDoc(doc(db, "news_feed", pid)).then(snap => {
+                if(!snap.exists()) return;
+                const comments = snap.data().comments || [];
+                if(comments.length === 0) { list.innerHTML = '<div style="text-align:center; padding:20px; color:#666">لا توجد تعليقات.</div>'; return; }
+                
+                // Algorithm: Pinned comments first
+                const pinned = comments.filter(c => c.isPinned);
+                const normal = comments.filter(c => !c.isPinned);
+                const sorted = [...pinned, ...normal];
+
+                list.innerHTML = sorted.map((c, index) => {
+                    const isPinned = !!c.isPinned;
+                    const isAdmin = ['Admin Root', 'admin'].includes(this.user?.role);
+                    const pinBtnDisplay = isAdmin ? 'flex' : 'none';
+                    
+                    return `
+                    <div class="comment-item ${isPinned ? 'pinned' : ''}">
+                        ${isPinned ? `<div class="pinned-badge"><i class="fa-solid fa-thumbtack"></i> مثبت</div>` : ''}
+                        <button class="pin-btn ${isPinned ? 'active' : ''}" style="display:${pinBtnDisplay}" onclick="newsApp.togglePin(${index})">
+                            <i class="fa-solid fa-thumbtack"></i>
+                        </button>
+                        <img src="anime_img/${c.avatar}" class="c-avatar" onerror="this.src='https://picsum.photos/seed/${c.userId}/50'">
+                        <div class="c-content">
+                            <div class="c-name">${c.name}</div>
+                            <div class="c-text">${c.text}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            });
+        }
+
+        async togglePin(index) {
+            if(!this.user || !['Admin Root','admin'].includes(this.user.role)) return;
+            const snap = await getDoc(doc(db, "news_feed", this.currentPostId));
+            const comments = snap.data().comments || [];
+            // Toggle isPinned for specific comment index
+            comments[index].isPinned = !comments[index].isPinned;
+            await updateDoc(doc(db, "news_feed", this.currentPostId), { comments: comments });
+            this.openComments(this.currentPostId); // Reload
+        }
+
+        closeComments() {
+            document.getElementById('commentsModal').classList.remove('open');
+            this.currentPostId = null;
+        }
+
+        async sendComment() {
+            if(!this.currentPostId || !this.user) return;
+            const txt = document.getElementById('commentInput').value.trim();
+            if(!txt) return;
+            const commentData = {
+                userId: this.user.uid,
+                name: this.user.name,
+                avatar: this.user.avatar,
+                text: txt,
+                timestamp: Date.now(),
+                isPinned: false
+            };
+            try {
+                await updateDoc(doc(db, "news_feed", this.currentPostId), { comments: arrayUnion(commentData) });
+                document.getElementById('commentInput').value = "";
+                this.openComments(this.currentPostId); 
+            } catch(e) { alert('فشل الإرسال'); }
+        }
+
+        toggleStickerPicker() { document.getElementById('commentStickerPicker').classList.toggle('open'); }
+        loadStickerPicker() {
+            const p = document.getElementById('commentStickerPicker');
+            let html = '';
+            for(let i=1; i<=10; i++) html += `<button class="c-stk-btn" onclick="newsApp.insertSticker(${i})"><img src="/stk_anime/stk${i}.png"></button>`;
+            p.innerHTML = html;
+        }
+        insertSticker(num) {
+            const input = document.getElementById('commentInput');
+            input.value += `[stk:${num}]`; 
+            this.toggleStickerPicker();
+        }
+
+        // Post Actions
+        handleFile(input) {
+            const file = input.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width; canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    this.imgData = canvas.toDataURL('image/webp', 0.7);
+                    document.getElementById('imagePreview').src = this.imgData;
+                    document.getElementById('imagePreviewContainer').style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        removeImg() {
+            this.imgData = null;
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('fileInput').value = "";
+        }
+        async publish() {
+            if(!this.user) return alert('يجب تسجيل الدخول');
+            const txt = document.getElementById('postText').value.trim();
+            if(!txt && !this.imgData) return alert('اكتب شيئاً أولاً');
+            try {
+                await addDoc(collection(db, "news_feed"), {
+                    text: txt, image: this.imgData, creatorId: this.user.uid,
+                    likes: [], comments: [], shares: 0, createdAt: serverTimestamp(),
+                    author: {
+                        uid: this.user.uid, name: this.user.name, avatar: this.user.avatar,
+                        role: this.user.role, currentFrame: this.user.currentFrame
+                    }
+                });
+                document.getElementById('postText').value = '';
+                this.removeImg();
+                alert('تم النشر بنجاح!');
+            } catch(e) { console.error(e); alert('فشل النشر'); }
+        }
+        async deletePost(pid) { if(!confirm('حذف المنشور؟')) return; try { await deleteDoc(doc(db, "news_feed", pid)); } catch(e) {} }
+        async like(pid) {
+            if(!this.user) return;
+            const btn = event.currentTarget; const icon = btn.querySelector('i');
+            const isLiked = icon.classList.contains('fa-solid');
+            this.playClickSound();
+            if(isLiked) { icon.classList.replace('fa-solid', 'fa-regular'); btn.classList.remove('liked'); } 
+            else { icon.classList.replace('fa-regular', 'fa-solid'); btn.classList.add('liked'); }
+            try {
+                const postRef = doc(db, "news_feed", pid);
+                if (isLiked) await updateDoc(postRef, { likes: arrayRemove(this.user.uid) });
+                else await updateDoc(postRef, { likes: arrayUnion(this.user.uid) });
+            } catch (e) {}
+        }
+        async share(pid) { this.playClickSound(); try { await updateDoc(doc(db, "news_feed", pid), { shares: increment(1) }); } catch(e){} }
+
+        playClickSound() {
+            const audio = document.getElementById('clickAudio');
+            audio.currentTime = 0; audio.play().catch(()=>{});
+        }
+        linkify(text) { return text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="color:var(--accent-color)">$1</a>'); }
+        getTime(date) {
+            if(!date) return 'الآن';
+            const sec = Math.floor((new Date() - date) / 1000);
+            if (sec > 86400) return Math.floor(sec/86400) + ' يوم';
+            if (sec > 3600) return Math.floor(sec/3600) + ' ساعة';
+            if (sec > 60) return Math.floor(sec/60) + ' دقيقة';
+            return 'الآن';
+        }
+    }
+
+    window.newsApp = new OraaApp();
+
+    // UI Listeners
+    document.getElementById('userInfo').onclick = (e) => {
+        if(!e.target.closest('.user-menu')) document.getElementById('userMenu').classList.toggle('show');
+    };
+    document.addEventListener('click', (e) => {
+        if (!document.getElementById('userInfo').contains(e.target)) document.getElementById('userMenu').classList.remove('show');
+    });
+    document.getElementById('logoutBtn').onclick = async () => { await signOut(auth); window.location.reload(); };
+    
+    window.closeAlpha = () => {
+        document.getElementById('alphaOverlay').style.display = 'none';
+        localStorage.setItem('alphaSeen', 'true');
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+        if (!localStorage.getItem('alphaSeen')) document.getElementById('alphaOverlay').style.display = 'flex';
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.action-btn') || e.target.closest('.nav-item') || e.target.closest('.user-avatar-wrap') || e.target.closest('.post-img') || e.target.closest('.media-btn')) {
+            window.newsApp.playClickSound();
+        }
+    });
+
+</script>
+</body>
+</html>

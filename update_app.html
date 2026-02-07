@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F0F25">
+    <title>تحميل تطبيق OraaSlayer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8B7BFF;
+            --secondary-color: #FF7BA9;
+            --accent-color: #5FD8FF;
+            --bg-dark: #0F0F25;
+            --bg-card: rgba(26, 26, 60, 0.7);
+            --text-light: #F8F8FF;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --blur-intensity: blur(20px);
+            --header-height: 4rem;
+            --safe-area-top: env(safe-area-inset-top);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-dark);
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-light);
+            direction: rtl;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 123, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 123, 169, 0.1) 0%, transparent 40%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* الهيدر */
+        .main-header {
+            width: 100%;
+            height: calc(var(--header-height) + var(--safe-area-top));
+            background: rgba(25, 25, 50, 0.95);
+            backdrop-filter: var(--blur-intensity);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--safe-area-top) 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            background: var(--glass-bg);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حاوية المحتوى */
+        .container {
+            width: 92%;
+            max-width: 450px;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* بطاقة التحميل */
+        .update-card {
+            background: var(--bg-card);
+            border-radius: 35px;
+            padding: 3rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* أيقونة التطبيق المستخرجة من الرابط الخاص بك */
+        .app-logo-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(139, 123, 255, 0.4);
+        }
+
+        .app-logo-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .version-info h1 { 
+            font-size: 1.8rem; 
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+        
+        .version-tag {
+            background: rgba(139, 123, 255, 0.2);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(95, 216, 255, 0.3);
+        }
+
+        /* زر التحميل */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 22px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(139, 123, 255, 0.4);
+            margin-bottom: 1.5rem;
+        }
+
+        .download-btn:active { transform: scale(0.92); }
+        .download-btn i { font-size: 1.4rem; }
+
+        .file-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        /* سجل التغييرات */
+        .changelog {
+            text-align: right;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .changelog h3 { 
+            font-size: 1rem; 
+            color: var(--primary-color); 
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .changelog ul { list-style: none; }
+        .changelog li {
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #ddd;
+            line-height: 1.4;
+        }
+        .changelog li i { color: #50fa7b; margin-top: 3px; }
+
+        /* تذييل الصفحة */
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #666;
+            padding: 0 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    <div class="logo-text">OraaSlayer App</div>
+    <div style="width:40px;"></div> 
+</header>
+
+<div class="container">
+    <div class="update-card">
+        <div class="app-logo-container">
+            <img src="/logo.jpg" alt="OraaSlayer Logo" onerror="this.src='https://via.placeholder.com/110?text=App+Logo'">
+        </div>
+        
+        <div class="version-info">
+            <h1>تحميل التطبيق</h1>
+            <div class="version-tag">الإصدار v7.0.0 (رسمي)</div>
+        </div>
+
+        <a href="/oraaappp.apk" class="download-btn" download>
+            <i class="fa-solid fa-circle-down"></i>
+            تحميل ملف APK
+        </a>
+        
+        <div class="file-info">
+            <span><i class="fa-solid fa-file-code"></i> 24.5 MB</span>
+            <span><i class="fa-solid fa-robot"></i> Android 6.0+</span>
+        </div>
+
+        <div class="changelog">
+            <h3><i class="fa-solid fa-sparkles"></i> إضافات النسخة الجديدة:</h3>
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> تحسينات شاملة في واجهة المستخدم لتصبح أكثر سلاسة.</li>
+                <li><i class="fa-solid fa-circle-check"></i> إضافة مشغل فيديو جديد يدعم الترجمة المدمجة.</li>
+                <li><i class="fa-solid fa-circle-check"></i> ميزة "الوضع الليلي التلقائي" المحسّنة.</li>
+                <li><i class="fa-solid fa-circle-check"></i> إصلاح كافة مشاكل تسجيل الدخول في النسخ السابقة.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <p><i class="fa-solid fa-shield-halved"></i> الملف آمن ومفحوص تماماً من الفيروسات.</p>
+        <p style="margin-top: 5px;">OraaSlayer © 2026 - جميع الحقوق محفوظة</p>
+    </div>
+</div>
+
+</body>
+</html>

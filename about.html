@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0F0F25">
+    
+    <title>عن OraaSlayer | مستقبل منصات الأنمي</title>
+    <meta name="description" content="تعرف على OraaSlayer، المنصة الأسرع والأكثر تطوراً لمشاهدة الأنمي في عام 2026 بمميزات حصرية ونظام رتب متطور.">
+    <meta property="og:image" content="logo.jpg">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Changa:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link rel="icon" type="image/jpg" href="logo.jpg">
+    
+    <style>
+        :root {
+            --primary: #8B7BFF;
+            --secondary: #FF7BA9;
+            --bg-dark: #05050A;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --gold: #ffca28;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(139, 123, 255, 0.15) 0%, transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(255, 123, 169, 0.1) 0%, transparent 35%);
+        }
+
+        /* زر العودة بتصميم زجاجي */
+        .header-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+            transition: 0.3s;
+            margin-bottom: 40px;
+        }
+        .header-back:hover { background: rgba(139, 123, 255, 0.2); transform: translateX(-5px); }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        /* منطقة الهوية (Branding) */
+        .brand-showcase {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 35px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 30px rgba(139, 123, 255, 0.3);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Changa', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+        h1 span { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+
+        .version-pill {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            padding: 5px 15px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* شبكة المميزات الاحترافية */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            transition: 0.4s;
+            text-align: right;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+            background: var(--primary); opacity: 0; transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.06); }
+        .feature-card:hover::before { opacity: 1; }
+
+        .icon-box {
+            width: 50px; height: 50px;
+            background: rgba(139, 123, 255, 0.1);
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* قسم الفريق */
+        .footer-info {
+            text-align: center;
+            padding: 40px;
+            background: var(--glass);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            margin-top: 60px;
+        }
+        .aegis-badge { color: var(--gold); font-weight: 900; font-size: 1.2rem; display: block; margin-bottom: 10px; }
+        .aegis-verified-icon { color: #00b4ff; filter: drop-shadow(0 0 5px rgba(0, 180, 255, 0.6)); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="header-back">
+            <i class="fa-solid fa-chevron-right"></i> العودة للرئيسية
+        </a>
+
+        <div class="brand-showcase">
+            <img src="logo.jpg" alt="OraaSlayer Logo" class="main-logo">
+            <h1>Oraa<span>Slayer</span></h1>
+            <div class="version-pill">V5.6 ULTIMATE</div>
+            <p style="margin-top: 25px; color: #aaa; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                التجربة الأسرع في عالم الأنمي العربي، حيث تلتقي التقنية المتطورة بالشغف اللا محدود.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <h3>أداء خارق</h3>
+                <p>تم تحسين OraaSlayer ليعمل بسرعة استجابة تقل عن 100ms، مما يوفر تجربة تصفح فورية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>حماية Aegis</h3>
+                <p>نظام أمان متقدم يشفر بيانات المستخدمين ويوفر بيئة مشاهدة آمنة تماماً.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>واجهة زجاجية</h3>
+                <p>تصميم Glassmorphism عصري يوفر راحة بصرية فائقة لمستخدمي الهواتف والحواسب.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-crown"></i></div>
+                <h3>نظام رتب ذكي</h3>
+                <p>نظام XP متطور يمنحك شارات توثيق وتيجان ذهبية بناءً على نشاطك.</p>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            <span class="aegis-badge">Powered by Aegis Alpha <i class="fa-solid fa-check-circle aegis-verified-icon"></i></span>
+            <p style="color: #888; font-size: 0.9rem;">
+                تم تطوير هذا المشروع ليكون معياراً جديداً في عالم تطبيقات الويب. <br>
+                جميع الحقوق محفوظة © 2026 لمشروع OraaSlayer.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

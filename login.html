@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0B1A">
+    <title>تسجيل الدخول | Oraa Slayer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* نظام ألوان عالمي متناسق */
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --primary-dark: #7C3AED;
+            --secondary: #06B6D4;
+            --accent: #F472B6;
+            --gold: #FBBF24;
+            --success: #10B981;
+            --error: #EF4444;
+            
+            /* خلفيات */
+            --bg-deep: #030712;
+            --bg-card: rgba(17, 24, 39, 0.85);
+            --bg-input: rgba(31, 41, 55, 0.5);
+            
+            /* حدود وظلال */
+            --border: rgba(139, 92, 246, 0.25);
+            --border-focus: rgba(139, 92, 246, 0.6);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.3);
+            --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.5);
+            
+            /* أبعاد متجاوبة */
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            height: 100%;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-deep);
+            color: #ffffff;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* خلفية Aurora محسّنة */
+        .bg-anime {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: auroraFloat 25s infinite alternate ease-in-out;
+        }
+
+        .aurora-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            top: -150px;
+            right: -100px;
+        }
+
+        .aurora-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -8s;
+        }
+
+        .aurora-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+            top: 40%;
+            left: 30%;
+            animation-delay: -16s;
+        }
+
+        @keyframes auroraFloat {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(40px, 60px) scale(1.1) rotate(5deg); }
+            66% { transform: translate(-30px, 40px) scale(0.95) rotate(-3deg); }
+            100% { transform: translate(20px, -40px) scale(1.05) rotate(2deg); }
+        }
+
+        /* شبكة الخلفية */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        /* الحاوية الرئيسية */
+        .auth-container {
+            width: 92%;
+            max-width: 420px;
+            background: var(--bg-card);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+            box-shadow: 
+                var(--shadow-card),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+            animation: containerEntry 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes containerEntry {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px) scale(0.96); 
+                filter: blur(10px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* تأثير الحدود المضيئة */
+        .auth-container::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: calc(var(--radius-lg) + 1px);
+            padding: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .auth-container:hover::before {
+            opacity: 0.6;
+        }
+
+        /* قسم الشعار - دعم الصورة المخصصة */
+        .logo-section {
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+            animation: logoEntry 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes logoEntry {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        /* دعم صورة الشعار المخصصة */
+        .logo-image {
+            width: clamp(80px, 20vw, 100px);
+            height: clamp(80px, 20vw, 100px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+            box-shadow: 
+                0 0 30px rgba(139, 92, 246, 0.4),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+            animation: logoFloat 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* الأيقونة الاحتياطية */
+        .logo-fallback {
+            width: clamp(80px, 20vw, 100px);
+            height: clamp(80px, 20vw, 100px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 0 30px rgba(139, 92, 246, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            animation: logoFloat 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-fallback i {
+            font-size: clamp(2.5rem, 6vw, 3rem);
+            color: white;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* تأثير التوهج خلف الشعار */
+        .logo-glow {
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+            animation: pulseGlow 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .logo-text { 
+            font-family: 'Changa', sans-serif;
+            font-size: clamp(1.75rem, 5vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-xs);
+            text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .logo-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* رسائل التنبيه */
+        .alert {
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: alertSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+        }
+
+        @keyframes alertSlide {
+            from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .alert-error { 
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #FCA5A5;
+        }
+
+        .alert-success { 
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #6EE7B7;
+        }
+
+        /* حقول الإدخال */
+        .input-group { 
+            margin-bottom: var(--space-lg);
+            position: relative;
+            animation: inputEntry 0.6s ease-out both;
+        }
+
+        .input-group:nth-child(1) { animation-delay: 0.3s; }
+        .input-group:nth-child(2) { animation-delay: 0.4s; }
+
+        @keyframes inputEntry {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .input-field {
+            width: 100%;
+            padding: clamp(14px, 4vw, 18px) clamp(50px, 12vw, 60px) clamp(14px, 4vw, 18px) clamp(16px, 4vw, 20px);
+            background: var(--bg-input);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            color: #ffffff;
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 400;
+        }
+
+        .input-field:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            background: rgba(31, 41, 55, 0.7);
+        }
+
+        .input-field:focus {
+            background: rgba(31, 41, 55, 0.9);
+            border-color: var(--border-focus);
+            box-shadow: 
+                0 0 0 4px rgba(139, 92, 246, 0.15),
+                0 0 20px rgba(139, 92, 246, 0.2);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: clamp(16px, 4vw, 20px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-light);
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-field:focus ~ .input-icon {
+            color: var(--secondary);
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* زر الإرسال */
+        .btn-submit {
+            width: 100%;
+            padding: clamp(14px, 4vw, 18px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: 'Changa', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1rem, 3vw, 1.15rem);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(139, 92, 246, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            margin-top: var(--space-sm);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: btnEntry 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes btnEntry {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-submit::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(139, 92, 246, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled { 
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit i {
+            font-size: 1.1em;
+        }
+
+        /* التذييل */
+        .auth-footer {
+            text-align: center;
+            margin-top: clamp(1.5rem, 4vw, 2rem);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            color: rgba(255, 255, 255, 0.6);
+            animation: footerEntry 0.6s ease-out 0.6s both;
+        }
+
+        @keyframes footerEntry {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            margin-right: 5px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .auth-footer a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-light);
+            transform: translateX(-3px);
+        }
+
+        .auth-footer a:hover::after {
+            width: 100%;
+        }
+
+        /* تأثيرات الجزيئات - مخفضة للأداء */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(100vh) translateX(0); 
+                opacity: 0;
+            }
+            10%, 90% { opacity: 0.5; }
+            50% { transform: translateY(-10vh) translateX(30px); }
+        }
+
+        /* دعم تفضيلات الحركة */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 380px) {
+            .auth-container {
+                width: 95%;
+                padding: 1.75rem 1.25rem;
+            }
+            
+            .aurora {
+                filter: blur(60px);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .auth-container {
+                max-width: 440px;
+            }
+            
+            .aurora {
+                filter: blur(100px);
+            }
+        }
+
+        /* دعم الوضع الأفقي */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 20px;
+                align-items: flex-start;
+                overflow-y: auto;
+            }
+            
+            .auth-container {
+                margin: 20px 0;
+            }
+            
+            .logo-image, .logo-fallback {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية متحركة -->
+    <div class="bg-anime">
+        <div class="grid-overlay"></div>
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="auth-container">
+        <!-- قسم الشعار -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <div class="logo-glow"></div>
+                <!-- محاولة تحميل الصورة المخصصة، مع أيقونة احتياطية -->
+                <img 
+                    src="loginbs.jpg" 
+                    alt="Oraa Slayer Logo" 
+                    class="logo-image"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div class="logo-fallback" style="display: none;">
+                    <i class="fa-solid fa-dragon"></i>
+                </div>
+            </div>
+            <div class="logo-text">ORAA SLAYER</div>
+            <p class="logo-subtitle">
+                <span>مرحباً بعودتك يا شينوبي</span>
+                <span>⚔️</span>
+            </p>
+        </div>
+
+        <!-- رسائل التنبيه -->
+        <div id="alertBox" class="alert">
+            <i class="fa-solid fa-circle-info"></i>
+            <span></span>
+        </div>
+
+        <!-- النموذج -->
+        <form id="loginForm" novalidate>
+            <div class="input-group">
+                <input 
+                    type="email" 
+                    id="email" 
+                    class="input-field" 
+                    placeholder="البريد الإلكتروني" 
+                    required 
+                    autocomplete="email"
+                    inputmode="email"
+                >
+                <i class="fa-solid fa-envelope input-icon"></i>
+            </div>
+
+            <div class="input-group">
+                <input 
+                    type="password" 
+                    id="password" 
+                    class="input-field" 
+                    placeholder="كلمة المرور" 
+                    required 
+                    autocomplete="current-password"
+                    minlength="6"
+                >
+                <i class="fa-solid fa-lock input-icon"></i>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">
+                <span>دخول للقرية</span>
+                <i class="fa-solid fa-arrow-left" style="transform: scaleX(-1);"></i>
+            </button>
+        </form>
+
+        <!-- التذييل -->
+        <div class="auth-footer">
+            <span>ليس لديك حساب بعد؟</span>
+            <a href="register.html">سجل الآن</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDMFcCvthKNkHUrEbgYY1Uc80KTPpS01M",
+            authDomain: "oraa-slayer-anime.firebaseapp.com",
+            projectId: "oraa-slayer-anime",
+            storageBucket: "oraa-slayer-anime.firebasestorage.app",
+            messagingSenderId: "426607460785",
+            appId: "1:426607460785:web:c8d9844253c9111ad3bd90"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const loginForm = document.getElementById('loginForm');
+        const alertBox = document.getElementById('alertBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // إنشاء جزيئات متحركة (مخفضة للأداء)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const isMobile = window.matchMedia('(pointer: coarse)').matches;
+            const count = isMobile ? 15 : 25; // جزيئات أقل على الجوال
+            
+            for(let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // تأخير إنشاء الجزيئات للسماح بتحميل الصفحة أولاً
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setTimeout(createParticles, 100);
+        }
+
+        function showAlert(msg, type) {
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+            alertBox.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'flex';
+            
+            // إخفاء تلقائي بعد 5 ثواني للرسائل الناجحة
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        function hideAlert() {
+            alertBox.style.display = 'none';
+        }
+
+        // إخفاء التنبيه عند الكتابة
+        document.getElementById('email').addEventListener('input', hideAlert);
+        document.getElementById('password').addEventListener('input', hideAlert);
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // التحقق من صحة البيانات قبل الإرسال
+            if (!email || !password) {
+                showAlert('الرجاء ملء جميع الحقول', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>جاري التحقق...</span>';
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+                
+                await setDoc(userRef, {
+                    uid: user.uid,
+                    email: user.email,
+                    name: userSnap.exists() ? userSnap.data().name : user.email.split('@')[0],
+                    lastLogin: serverTimestamp(),
+                    onlineStatus: true
+                }, { merge: true });
+
+                if (userSnap.exists() && userSnap.data().role === 'admin') {
+                    localStorage.setItem('isAdmin', 'true');
+                } else {
+                    localStorage.removeItem('isAdmin');
+                }
+
+                showAlert('تم تسجيل الدخول بنجاح! جاري التوجيه...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1200);
+
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                let errorMsg = "حدث خطأ في تسجيل الدخول";
+                
+                const errorMap = {
+                    'auth/wrong-password': "كلمة المرور غير صحيحة",
+                    'auth/user-not-found': "لم يتم العثور على هذا الحساب",
+                    'auth/invalid-email': "البريد الإلكتروني غير صالح",
+                    'auth/invalid-credential': "بيانات الدخول غير صحيحة",
+                    'auth/too-many-requests': "تم حظر المحاولات مؤقتاً، حاول لاحقاً",
+                    'auth/network-request-failed': "فشل في الاتصال بالشبكة"
+                };
+                
+                if (errorMap[error.code]) {
+                    errorMsg = errorMap[error.code];
+                }
+                
+                showAlert(errorMsg, 'error');
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalContent;
+            }
+        });
+
+        // دعم زر Enter للتنقل بين الحقول
+        document.getElementById('email').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('password').focus();
+            }
+        });
+    </script>
+</body>
+</html>

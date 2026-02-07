@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Aegis Alpha - Control Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --accent: #6366f1; 
+      --bg: #050505;
+      --card-bg: #111111;
+      --border: rgba(255, 255, 255, 0.08);
+      --text-dim: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Cairo', sans-serif; background: var(--bg); color: white; line-height: 1.6; }
+
+    /* 📱 Header */
+    header {
+      padding: 50px 20px 20px;
+      background: #000;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 15px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .back-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--card-bg); border-radius: 12px; color: white; text-decoration: none; border: 1px solid var(--border); }
+
+    /* ⚙️ Settings Layout */
+    .content { padding: 20px; }
+    .section-label { font-size: 0.75rem; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; margin: 20px 5px 10px; text-transform: uppercase; }
+
+    .settings-list { background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; }
+
+    .setting-item {
+      padding: 18px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-item:last-child { border-bottom: none; }
+
+    .setting-info { display: flex; align-items: center; gap: 15px; }
+    .setting-info i { font-size: 1.2rem; color: var(--accent); width: 25px; text-align: center; }
+    .setting-text b { display: block; font-size: 0.95rem; }
+    .setting-text span { display: block; font-size: 0.75rem; color: var(--text-dim); }
+
+    /* 🔘 Switches & Controls */
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #333; transition: .4s; border-radius: 24px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    select { background: #000; color: white; border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-family: 'Cairo'; font-size: 0.8rem; }
+
+    /* 🛠️ Footer Info */
+    .footer-info { text-align: center; margin-top: 40px; padding-bottom: 50px; }
+    .version-tag { font-size: 0.7rem; color: #444; font-weight: 900; letter-spacing: 2px; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-btn"><i class="fas fa-chevron-right"></i></a>
+    <div>
+      <h1 style="font-size: 1.1rem; font-weight: 900;">إعدادات النظام</h1>
+      <p style="font-size: 0.65rem; color: var(--accent); font-weight: 800;">AEGIS ALPHA CONTROL PANEL</p>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <div class="section-label">تفضيلات التشغيل</div>
+    <div class="settings-list">
+      <div class="setting-item">
+        <div class="setting-info">
+          <i class="fas fa-bolt"></i>
+          <div class="setting-text">
+            <b>التشغيل التلقائي</b>
+            <span>بدء الحلقة فور فتحها</span>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <i class="fas fa-compress-arrows-alt"></i>
+          <div class="setting-text">
+            <b>جودة الفيديو الافتراضية</b>
+            <span>توفير البيانات أو جودة كاملة</span>
+          </div>
+        </div>
+        <select>
+          <option>1080p</option>
+          <option selected>720p</option>
+          <option>480p</option>
+          <option>Auto</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-label">النظام والتخزين</div>
+    <div class="settings-list">
+      <div class="setting-item" onclick="clearCache()">
+        <div class="setting-info">
+          <i class="fas fa-broom"></i>
+          <div class="setting-text">
+            <b>مسح ذاكرة التخزين</b>
+            <span>حذف الصور والبيانات المؤقتة</span>
+          </div>
+        </div>
+        <i class="fas fa-chevron-left" style="color: #333; font-size: 0.8rem;"></i>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <i class="fas fa-database"></i>
+          <div class="setting-text">
+            <b>تزامن البيانات</b>
+            <span>مزامنة المفضلة مع السحابة</span>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="syncToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-label">إشعارات Aegis</div>
+    <div class="settings-list">
+      <div class="setting-item">
+        <div class="setting-info">
+          <i class="fas fa-bell"></i>
+          <div class="setting-text">
+            <b>تنبيهات الحلقات</b>
+            <span>عند صدور حلقة جديدة للمفضلة</span>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      <p class="version-tag">SYSTEM VERSION: 3.0.1 ALPHA</p>
+      <p style="font-size: 0.6rem; color: #333; margin-top: 5px;">ALL SYSTEMS OPERATIONAL</p>
+    </div>
+
+  </div>
+
+  <script>
+    function clearCache() {
+      if(confirm('هل تريد مسح جميع البيانات المؤقتة؟')) {
+        localStorage.clear();
+        alert('تم تنظيف محرك Aegis بنجاح');
+        window.location.reload();
+      }
+    }
+
+    // حفظ حالة التزامن
+    const syncBtn = document.getElementById('syncToggle');
+    syncBtn.onchange = () => {
+      localStorage.setItem('aegis_sync', syncBtn.checked);
+    };
+    
+    // استعادة الحالات
+    window.onload = () => {
+      syncBtn.checked = localStorage.getItem('aegis_sync') === 'true';
+    };
+  </script>
+
+</body>
+</html>
